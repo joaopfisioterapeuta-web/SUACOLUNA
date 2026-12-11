@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema Coluna Saudável | Dr. João Paulo Cardozo</title>
     
-    <meta name="description" content="Elimine as dores do home office em 7 dias com o método prático do Dr. João Paulo Cardozo. Guia visual + Suporte em Vídeo." />
+    <meta name="description" content="Destrave sua coluna no home office em 7 dias com o método prático do Dr. João Paulo Cardozo. Guia visual com 17 movimentos + Vídeos demonstrativos." />
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,7 @@
             --primary: #0284c7;
             --primary-dark: #0369a1;
             --secondary: #1e293b;
+            --dark-slate: #0f172a;
             --text-body: #475569;
             --bg-light: #f8fafc;
             --white: #ffffff;
@@ -71,9 +72,9 @@
             left: 0;
             width: 100%;
             background: var(--white);
-            border-top: 4px solid var(--danger);
-            padding: 15px 20px;
-            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            border-top: 3px solid var(--primary);
+            padding: 14px 20px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.12);
             z-index: 1000;
             display: flex;
             justify-content: center;
@@ -85,17 +86,17 @@
 
         .sticky-offer.show { transform: translateY(0); }
 
-        .sticky-content { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
-        .sticky-timer { font-weight: 700; color: var(--danger); font-size: 1.1rem; }
-        .sticky-price { font-weight: 800; font-size: 1.4rem; color: var(--primary); }
+        .sticky-content { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+        .sticky-label { font-weight: 600; color: var(--secondary); font-size: 0.95rem; }
+        .sticky-price { font-weight: 800; font-size: 1.35rem; color: var(--primary); }
 
         .btn-sticky {
             background-color: var(--success);
             color: white;
-            padding: 12px 30px;
+            padding: 12px 28px;
             border-radius: 50px;
             text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
             text-transform: uppercase;
             font-size: 0.9rem;
             animation: pulse 2s infinite;
@@ -103,17 +104,18 @@
 
         /* HERO */
         .hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)), url('foto-dor.jpg.png');
+            background: linear-gradient(rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.95)), url('foto-dor.jpg.png');
             background-size: cover;
             background-position: center;
             color: var(--white);
-            padding: 100px 0 60px;
+            padding: 90px 0 70px;
             text-align: center;
             border-bottom: 6px solid var(--primary);
         }
-        .hero .badge { background: var(--accent); color: #000; padding: 5px 15px; border-radius: 50px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 20px; display: inline-block; }
-        .hero h1 { font-size: 3.2rem; margin-bottom: 25px; max-width: 950px; margin-left: auto; margin-right: auto; }
-        .hero p { font-size: 1.25rem; margin-bottom: 35px; max-width: 850px; margin-left: auto; margin-right: auto; opacity: 0.95; line-height: 1.6; }
+        .hero .badge { background: var(--accent); color: #000; padding: 6px 18px; border-radius: 50px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 22px; display: inline-block; letter-spacing: 0.4px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 24px; max-width: 940px; margin-left: auto; margin-right: auto; }
+        .hero p { font-size: 1.2rem; margin-bottom: 35px; max-width: 820px; margin-left: auto; margin-right: auto; opacity: 0.95; line-height: 1.65; }
+        .hero-subnote { margin-top: 18px; font-size: 0.9rem; color: #cbd5e1; }
 
         .btn {
             display: inline-block;
@@ -137,21 +139,23 @@
         }
 
         section { padding: 80px 0; }
-        .section-title { text-align: center; font-size: 2.4rem; margin-bottom: 50px; }
+        .section-title { text-align: center; font-size: 2.3rem; margin-bottom: 45px; }
         .section-title span { color: var(--primary); }
 
         /* PAIN GRID */
         .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        .highlight-box { background-color: #fff7ed; border-left: 6px solid var(--accent); padding: 25px; border-radius: 8px; margin-top: 30px; }
+        .myth-list { list-style: none; margin: 20px 0; }
+        .myth-list li { background: white; padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #e2e8f0; font-size: 0.98rem; color: var(--text-body); }
+        .highlight-box { background-color: #fff7ed; border-left: 6px solid var(--accent); padding: 22px; border-radius: 8px; margin-top: 24px; }
 
         /* TEST DRIVE VIDEO BOX */
         .test-drive-container {
             background: white;
             border-radius: 20px;
-            padding: 30px;
+            padding: 32px;
             margin-bottom: 60px;
             border: 2px dashed #cbd5e1;
-            max-width: 900px;
+            max-width: 920px;
             margin-left: auto;
             margin-right: auto;
             display: grid;
@@ -181,19 +185,19 @@
             border: none;
         }
 
-        /* SOLUTION */
-        .video-badge { background: var(--primary); color: white; padding: 4px 12px; border-radius: 4px; font-weight: 700; font-size: 0.8rem; margin-left: 10px; }
-        .split-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
-        .benefit-card { background: var(--white); padding: 25px; border-radius: 12px; margin-bottom: 20px; border-left: 5px solid var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        /* SOLUTION & CHAPTERS */
+        .split-content { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 50px; align-items: start; }
+        .benefit-card { background: var(--white); padding: 22px 24px; border-radius: 12px; margin-bottom: 16px; border-left: 5px solid var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .benefit-card p { color: var(--text-body); font-size: 0.96rem; margin-top: 4px; }
 
         /* AUTHORITY */
-        .author-box { display: flex; align-items: center; gap: 40px; background: #f0f9ff; padding: 50px; border-radius: 25px; }
-        .author-img { width: 280px; border-radius: 20px; border: 5px solid white; }
+        .author-box { display: flex; align-items: center; gap: 40px; background: #f0f9ff; padding: 50px; border-radius: 25px; border: 1px solid #bae6fd; }
+        .author-img { width: 260px; border-radius: 20px; border: 5px solid white; box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
 
-        /* --- GOOGLE REVIEWS (NOVO) --- */
+        /* --- GOOGLE REVIEWS --- */
         .reviews-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
             margin-top: 40px;
         }
@@ -201,7 +205,7 @@
             background: white;
             padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
             border: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
@@ -226,11 +230,11 @@
         }
         .review-info h5 { margin: 0; font-size: 0.95rem; }
         .review-stars { color: #f59e0b; font-size: 0.9rem; }
-        .review-text { font-size: 0.95rem; color: #475569; font-style: italic; }
+        .review-text { font-size: 0.94rem; color: #475569; font-style: italic; }
         .google-brand {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             font-size: 0.8rem;
             color: #64748b;
             margin-top: 15px;
@@ -238,31 +242,80 @@
             border-top: 1px solid #f1f5f9;
         }
 
-        /* BONUS CARD */
+        /* BONUS SECTION (FUNDO ESCURO CORRIGIDO) */
+        .bonus-section {
+            background: var(--dark-slate);
+            color: var(--white);
+        }
         .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        .bonus-card { background: #1e293b; color: white; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; justify-content: space-between; }
+        .bonus-card { background: #1e293b; color: white; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; justify-content: space-between; }
         .bonus-tag { background: var(--accent); color: #000; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 800; margin-bottom: 20px; display: inline-block; align-self: center; }
         .bonus-img { max-width: 200px; margin: 0 auto 20px; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
 
         /* OFFER BOX */
         .offer-box { background: white; border: 4px solid var(--primary); border-radius: 30px; padding: 50px; max-width: 800px; margin: 0 auto; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
-        .value-stack { background: #f8fafc; padding: 20px; border-radius: 15px; margin: 30px 0; text-align: left; }
-        .stack-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e2e8f0; }
-        .price-tag { font-size: 4rem; color: var(--success); font-weight: 800; }
+        .value-stack { background: #f8fafc; padding: 22px; border-radius: 15px; margin: 30px 0; text-align: left; border: 1px solid #e2e8f0; }
+        .stack-item { display: flex; justify-content: space-between; gap: 15px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.98rem; }
+        .price-tag { font-size: 4rem; color: var(--success); font-weight: 800; line-height: 1.1; }
 
-        /* --- OTIMIZAÇÃO MOBILE (Aqui está o segredo) --- */
+        /* FAQ SECTION */
+        .faq-section { background: var(--white); border-top: 1px solid #e2e8f0; }
+        .faq-list { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--bg-light); border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+        .faq-item summary {
+            padding: 20px 24px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--secondary);
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item summary::-webkit-details-marker { display: none; }
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.4rem;
+            color: var(--primary);
+            font-weight: 700;
+            transition: transform 0.2s ease;
+        }
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+        .faq-answer {
+            padding: 0 24px 20px;
+            color: var(--text-body);
+            font-size: 0.96rem;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 16px;
+        }
+
+        /* FOOTER (FUNDO ESCURO CORRIGIDO) */
+        footer {
+            background: var(--dark-slate);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 0;
+            border-top: 4px solid var(--primary);
+        }
+
+        /* --- OTIMIZAÇÃO MOBILE --- */
         @media (max-width: 900px) {
-            .hero h1 { font-size: 1.9rem; line-height: 1.3; } 
-            .hero p { font-size: 1.05rem; padding: 0 10px; }
+            .hero h1 { font-size: 1.95rem; line-height: 1.3; } 
+            .hero p { font-size: 1.05rem; padding: 0 6px; }
             .pain-grid, .split-content, .author-box, .bonus-grid { grid-template-columns: 1fr; }
-            .test-drive-container { grid-template-columns: 1fr; text-align: center; gap: 20px; padding: 20px; }
+            .test-drive-container { grid-template-columns: 1fr; text-align: center; gap: 20px; padding: 22px; }
             .test-drive-container ol { text-align: left; display: inline-block; }
             .author-box { text-align: center; flex-direction: column; padding: 30px 20px; }
-            .author-img { margin: 0 auto; width: 220px; }
+            .author-img { margin: 0 auto; width: 210px; }
             .section-title { font-size: 1.8rem; }
             .offer-box { padding: 30px 20px; }
             .price-tag { font-size: 3rem; }
-            .reviews-grid { grid-template-columns: 1fr; } /* Avaliações uma embaixo da outra no celular */
+            .reviews-grid { grid-template-columns: 1fr; }
+            .sticky-label { display: none; }
         }
     </style>
 </head>
@@ -270,30 +323,31 @@
 
     <div class="sticky-offer">
         <div class="sticky-content">
-            <div class="sticky-timer">⏰ Oferta expira em: <span id="countdown-sticky">15:00</span></div>
-            <div class="sticky-price">Apenas R$ 54,90</div>
+            <div class="sticky-label">Guia Completo + Vídeos + 2 Bônus</div>
+            <div class="sticky-price">R$ 54,90 à vista</div>
         </div>
         <a href="https://go.hotmart.com/O101307592F?dp=1" class="btn-sticky">QUERO MEU ACESSO</a>
     </div>
 
     <header class="hero">
         <div class="container">
-            <span class="badge">Método Fisioterapêutico Passo a Passo</span>
-            <h1>Chegue ao fim do dia sem a sensação de "corpo travado"</h1>
-            <p><strong>Este Guia</strong> é a solução definitiva para eliminar suas dores no pescoço e na lombar. O Protocolo de 7 Dias que ataca a raiz da dor. Tenha acesso imediato ao Guia Visual + Vídeos de Tratamento para sentir alívio já na primeira aplicação, sem depender de remédios.</p>
-            <a href="#metodo" class="btn btn-pulse">QUERO ALÍVIO EM 7 DIAS</a>
+            <span class="badge">Guia Prático + Vídeos Demonstrativos • Home Office &amp; Escritório</span>
+            <h1>Você não precisa de uma cadeira de R$ 5 mil — nem ficar "reto como uma estátua" — para acabar com a dor no fim do expediente.</h1>
+            <p>Aplique o protocolo fisioterapêutico de 7 dias com <strong>17 movimentos rápidos</strong> e ajustes simples no seu espaço de trabalho para destravar o pescoço, os ombros e a lombar em poucos minutos por dia — sem depender de analgésicos.</p>
+            <a href="#metodo" class="btn">QUERO DESTRAVAR MINHA COLUNA</a>
+            <p class="hero-subnote">Acesso imediato • R$ 54,90 à vista ou 7x de R$ 8,98 • Garantia de 7 dias</p>
         </div>
     </header>
 
     <div style="background: #fff7ed; padding: 50px 20px; text-align: center; border-bottom: 1px solid #fed7aa;">
         <div class="container" style="max-width: 900px;">
             <p style="font-weight: 700; color: #c2410c; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 10px;">Pare e responda rápido:</p>
-            <h3 style="font-size: 1.6rem; color: #431407; margin-bottom: 20px;">Você sente aquela "queimação" entre os ombros ou o pescoço travado depois do almoço?</h3>
+            <h3 style="font-size: 1.65rem; color: #431407; margin-bottom: 20px;">Você começa o dia bem, mas depois do almoço já sente aquela "queimação" entre os ombros ou a lombar travada?</h3>
             
-            <div style="font-size: 1.15rem; color: #7c2d12; line-height: 1.6; max-width: 800px; margin: 0 auto;">
-                <p><strong>A boa notícia? Este Guia Digital é a solução que você procurava.</strong></p>
+            <div style="font-size: 1.12rem; color: #7c2d12; line-height: 1.65; max-width: 800px; margin: 0 auto;">
+                <p><strong>Passar 6, 8 ou 10 horas sentado na frente da tela cria um ciclo previsível: no meio da tarde o pescoço pesa, os ombros sobem de tensão e tudo o que você quer é deitar no sofá.</strong></p>
                 <br>
-                <p>Você não precisa conviver com a dor. Eu coloquei anos de prática clínica neste material para você ficar livre da dor e também ter solução para suas dúvidas de como melhorar seu espaço de trabalho baseado em evidências e com orientações que sempre passo aos meus pacientes.</p>
+                <p>Eu reuni anos de prática clínica neste Guia Digital ilustrado para você destravar seu corpo com pausas de 1 minuto e ajustar sua mesa com o que você já tem em casa — tudo baseado em evidências e nas orientações que passo diariamente aos meus pacientes.</p>
             </div>
         </div>
     </div>
@@ -304,13 +358,18 @@
             <div class="pain-grid">
                 <div class="image">
                     <img src="foto-postura.jpg.png" alt="Exemplo de postura tensa no computador">
-                    <p style="text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 15px;">A tensão acumulada não é falta de força, é falta de movimento.</p>
+                    <p style="text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 15px;">A tensão acumulada não é falta de força — é falta de variação e movimento.</p>
                 </div>
                 <div class="text">
-                    <p>Você começa o dia bem, mas após 3 horas a "postura de tartaruga" assume o controle. O resultado? Pescoço rígido, ombros subindo e aquela queimação chata nas costas.</p>
-                    <p><strong>A verdade?</strong> Sua coluna é resiliente. Ela não precisa de uma cadeira de 5 mil reais; ela precisa de <u>estratégia e variação</u>.</p>
+                    <p style="margin-bottom: 15px;">A dor no fim do dia raramente significa que sua coluna está "fraca" ou "estragada". Ela é uma estrutura forte e resiliente, mas sofre quando passa horas seguidas congelada na mesma posição.</p>
+                    
+                    <ul class="myth-list">
+                        <li><strong>Mito 1 — "Preciso manter a postura perfeita":</strong> Ficar travado "reto" cansa a musculatura tanto quanto ficar curvado. Na clínica, a regra é simples: <u>a melhor postura é sempre a próxima</u>.</li>
+                        <li><strong>Mito 2 — "Preciso comprar equipamento caro":</strong> Antes de gastar dinheiro, você aprende a usar livros, almofadas e toalhas que já tem em casa para regular tela, apoio lombar e altura dos braços.</li>
+                    </ul>
+
                     <div class="highlight-box">
-                        <p><strong>Fato Clínico:</strong> Pequenas pausas de 1 minuto são mais eficazes para prevenir crises do que horas de repouso após a dor aparecer.</p>
+                        <p><strong>Fato Clínico:</strong> Pequenas pausas ativas de 1 minuto a cada 30–60 minutos são muito mais eficazes para prevenir crises do que horas de repouso depois que a dor já apareceu.</p>
                     </div>
                 </div>
             </div>
@@ -324,16 +383,16 @@
             <div class="test-drive-container">
                 <div class="test-drive-text">
                     <h4 style="color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 1.3rem;">
-                        🧪 Faça um teste agora (É menos de 1 minuto):
+                        🧪 Faça agora 1 dos movimentos do Guia (30 segundos):
                     </h4>
-                    <p style="margin-bottom: 15px; color: var(--text-body);">Aí mesmo, sentado na frente da tela:</p>
+                    <p style="margin-bottom: 15px; color: var(--text-body);">Aí mesmo, sentado na sua cadeira:</p>
                     <ol style="padding-left: 20px; color: var(--text-body); margin-bottom: 20px;">
-                        <li style="margin-bottom: 10px;">Coloque as mãos atrás da cabeça (como se fosse deitar na praia).</li>
+                        <li style="margin-bottom: 10px;">Sente-se mais na ponta da cadeira e coloque as mãos atrás da cabeça.</li>
                         <li style="margin-bottom: 10px;">Inspire fundo e leve os cotovelos para trás, abrindo o peito para o teto.</li>
-                        <li>Solte o ar relaxando os ombros.</li>
+                        <li>Solte o ar relaxando os ombros e repita de 5 a 8 vezes.</li>
                     </ol>
-                    <p style="font-weight: 700; color: var(--success); font-size: 1.1rem;">
-                        <span style="font-size: 1.5rem;">👆</span> Assista ao vídeo ao lado para ver a execução perfeita!
+                    <p style="font-weight: 700; color: var(--success); font-size: 1.05rem;">
+                        <span style="font-size: 1.4rem;">👆</span> Assista ao vídeo ao lado para ver a execução perfeita!
                     </p>
                 </div>
                 
@@ -347,10 +406,10 @@
                         </iframe>
                     </div>
 
-                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 5px solid #2ecc71; margin-top: 15px; margin-bottom: 20px;">
-                        <p style="margin: 0; color: #333; font-family: sans-serif; font-size: 16px; line-height: 1.5;">
-                            <strong>⚠️ Importante:</strong> O movimento acima é <strong>apenas 1</strong> dos vários exercícios do nosso protocolo completo.<br><br>
-                            <em>Se você sentiu alívio imediato com essa pequena amostra de 10 segundos, imagine como sua coluna vai ficar após seguir o guia completo de 7 dias.</em>
+                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 5px solid #2ecc71; margin-top: 15px;">
+                        <p style="margin: 0; color: #333; font-size: 0.95rem; line-height: 1.5;">
+                            <strong>⚠️ Importante:</strong> Este exercício (<em>Abertura de Peito</em>) é <strong>apenas 1 dos 17 movimentos</strong> ilustrados e explicados no Guia.<br><br>
+                            <em>Se 30 segundos já aliviaram a tensão nos ombros, imagine seguir o protocolo completo pelos próximos 7 dias.</em>
                         </p>
                     </div>
                 </div>
@@ -361,27 +420,31 @@
                     <img src="print-capa.png" alt="Mockup do Guia Coluna Saudável" class="ebook-mockup">
                     <div style="margin-top: 20px; background: white; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
                          <img src="ergonomia.png" alt="Demonstração de ajuste ergonômico com livros">
-                         <p style="font-size: 0.8rem; text-align: center; margin-top: 10px;">Aprenda a ajustar seu espaço com o que você já tem.</p>
+                         <p style="font-size: 0.85rem; text-align: center; margin-top: 10px; color: var(--text-body);">Aprenda a ajustar cadeira, monitor e apoio lombar usando o que você já tem em casa.</p>
                     </div>
                 </div>
                 <div class="text">
-                    <h3>O que você ganha de verdade com o Sistema:</h3>
+                    <h3 style="margin-bottom: 20px;">O que você encontra dentro do Guia (32 páginas + Vídeos):</h3>
                     
                     <div class="benefit-card">
-                        <p><strong>1. Alívio Real e Imediato:</strong><br>
-                        Chega de terminar o dia exausto. Aprenda os movimentos certos para "desligar" a tensão do pescoço e das costas instantaneamente.</p>
+                        <strong>1. Ergonomia Inteligente Sem Gastar Nada</strong>
+                        <p>Como regular altura da tela, ângulo dos joelhos e braços, e alternar entre trabalhar sentado e em pé usando itens da sua própria casa.</p>
                     </div>
                     <div class="benefit-card">
-                        <p><strong>2. Segurança e Clareza:</strong><br>
-                        Surgiu uma dorzinha? Você saberá exatamente qual vídeo assistir e qual movimento fazer. É como ter um fisioterapeuta no seu bolso.</p>
+                        <strong>2. 6 Pausas Ativas de 1 Minuto (+ Vídeo Demonstrativo)</strong>
+                        <p>Movimentos rápidos para fazer sem sair da mesa a cada 30–60 minutos: rotação cervical, ombros, abertura de peito, flexão sentado e inclinação lateral.</p>
                     </div>
                     <div class="benefit-card">
-                        <p><strong>3. Economia Inteligente:</strong><br>
-                        Pare de gastar com remédios que só mascaram a dor ou cadeiras caríssimas que não resolvem. O método usa o que você já tem.</p>
+                        <strong>3. 5 Alongamentos de Descompressão (+ Vídeo Demonstrativo)</strong>
+                        <p>Sequência para início ou fim do expediente focada em pescoço, peitoral na porta, flexor do quadril (psoas), punhos/antebraços e panturrilhas.</p>
                     </div>
                     <div class="benefit-card">
-                        <p><strong>4. Produtividade Sem Sofrimento:</strong><br>
-                        Volte a trabalhar com foco total, sem ser interrompido a cada 5 minutos por aquele incômodo na lombar.</p>
+                        <strong>4. 6 Exercícios de Estabilidade e Força (+ Vídeo Demonstrativo)</strong>
+                        <p>Respiração diafragmática, ponte de glúteos, prancha no joelho, remada, gato-camelo e rotação torácica para dar suporte real à coluna.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <strong>5. Hábitos Diários &amp; Sinais de Alerta</strong>
+                        <p>Como hidratação, estresse e sono regulam a dor — além de um guia objetivo de quando procurar avaliação presencial.</p>
                     </div>
                 </div>
             </div>
@@ -393,9 +456,9 @@
             <div class="author-box">
                 <img src="foto-jp.jpg.png" alt="Dr. João Paulo Cardozo" class="author-img">
                 <div>
-                    <h3>Criado por João Paulo Cardozo</h3>
-                    <p style="color: var(--primary); font-weight: 800;">Fisioterapeuta – CREFITO 362213-F</p>
-                    <p>Especialista em coluna, transformei anos de prática clínica em um método simplificado para quem não tem tempo a perder com teorias complexas e quer resultados reais no dia a dia do home office.</p>
+                    <h3>Criado por Dr. João Paulo Cardozo</h3>
+                    <p style="color: var(--primary); font-weight: 800; margin-bottom: 12px;">Fisioterapeuta (CREFITO 362213-F) • Osteopata</p>
+                    <p style="color: var(--text-body);">Com anos de experiência no atendimento clínico presencial em Rio Bonito e Icaraí (Niterói), transformei as mesmas orientações, ajustes ergonômicos e exercícios que prescrevo no consultório em um manual ilustrado, direto ao ponto e baseado em ciência — para quem quer cuidar da coluna na rotina real do home office.</p>
                 </div>
             </div>
 
@@ -476,26 +539,26 @@
                     <a href="https://www.google.com/search?q=Fisioterapeuta+Jo%C3%A3o+Paulo+Cardozo" target="_blank" style="color: #64748b; font-size: 0.9rem; text-decoration: underline;">Ver todas as avaliações no Google</a>
                 </div>
             </div>
-            </div>
+        </div>
     </section>
 
     <section class="bonus-section">
         <div class="container">
-            <h2 class="section-title" style="color: white;">Você leva o sistema completo + 2 Bônus</h2>
+            <h2 class="section-title" style="color: white;">Você leva o Guia completo + 2 Bônus de Apoio</h2>
             <div class="bonus-grid">
                 <div class="bonus-card">
                     <span class="bonus-tag">BÔNUS #1</span>
                     <img src="print-plano7dias.png" alt="Capa Plano 7 Dias" class="bonus-img">
-                    <h3 style="margin: 10px 0;">O Desafio de 7 Dias</h3>
-                    <p style="font-size: 0.95rem; opacity: 0.9;">O mapa da mina. Um roteiro diário pronto: "Faça isso de manhã, essa pausa à tarde". Para você sentir a diferença já na primeira semana.</p>
-                    <p style="margin-top: 15px; font-weight: 800; color: var(--success);">VALOR: R$ 29,90 -> GRÁTIS</p>
+                    <h3 style="margin: 10px 0;">Plano de 7 Dias: Coluna em Ação</h3>
+                    <p style="font-size: 0.95rem; opacity: 0.9;">O roteiro diário pronto combinando pausa ativa, exercício em casa e hábito saudável para você aplicar sem dúvida do que fazer a cada dia.</p>
+                    <p style="margin-top: 15px; font-weight: 800; color: #4ade80;">VALOR: R$ 29,90 → GRÁTIS</p>
                 </div>
                 <div class="bonus-card">
                     <span class="bonus-tag">BÔNUS #2</span>
                     <img src="bonus-sono.png" alt="Capa Guia do Sono" class="bonus-img">
-                    <h3 style="margin: 10px 0;">Ecossistema do Sono</h3>
-                    <p style="font-size: 0.95rem; opacity: 0.9;">Descubra como sua noite de sono regula sua sensibilidade à dor. Inclui o <strong>Checklist e Planner Semanal</strong> de hábitos reparadores.</p>
-                    <p style="margin-top: 15px; font-weight: 800; color: var(--success);">VALOR: R$ 47,90 -> GRÁTIS</p>
+                    <h3 style="margin: 10px 0;">Guia do Sono Reparador + Planner</h3>
+                    <p style="font-size: 0.95rem; opacity: 0.9;">Descubra como sua noite de sono regula diretamente a sensibilidade do sistema nervoso à dor, com checklist prático de hábitos noturnos.</p>
+                    <p style="margin-top: 15px; font-weight: 800; color: #4ade80;">VALOR: R$ 47,90 → GRÁTIS</p>
                 </div>
             </div>
         </div>
@@ -504,69 +567,84 @@
     <section class="offer-section">
         <div class="container">
             <div class="offer-box">
-                <div style="background: #fee2e2; color: #dc2626; padding: 10px; border-radius: 8px; font-weight: 800; margin-bottom: 30px;">
-                    ⌛ OFERTA EXCLUSIVA: <span id="countdown">15:00</span>
+                <div style="background: #e0f2fe; color: #0369a1; padding: 10px 16px; border-radius: 8px; font-weight: 700; margin-bottom: 25px; font-size: 0.95rem;">
+                    ⚡ Acesso Imediato na Hotmart • Menos que o valor de uma caixa de analgésicos
                 </div>
-                <h2>Tudo o que você vai receber:</h2>
+                <h2>Tudo o que você vai receber hoje:</h2>
                 <div class="value-stack">
-                    <div class="stack-item"><span>Sistema Coluna Saudável (Guia + Vídeos)</span> <strong>R$ 97,00</strong></div>
-                    <div class="stack-item"><span>Desafio Coluna em Ação (7 Dias)</span> <strong>R$ 29,90</strong></div>
-                    <div class="stack-item"><span>Ebook Higiene do Sono + Planner</span> <strong>R$ 47,90</strong></div>
+                    <div class="stack-item"><span>Guia Prático Coluna Saudável (32 págs + Vídeos)</span> <strong>R$ 97,00</strong></div>
+                    <div class="stack-item"><span>Bônus #1: Plano de 7 Dias — Coluna em Ação</span> <strong>R$ 29,90</strong></div>
+                    <div class="stack-item"><span>Bônus #2: Guia do Sono Reparador + Planner</span> <strong>R$ 47,90</strong></div>
                     <div style="display:flex; justify-content:space-between; margin-top:15px; padding-top:10px; border-top:2px dashed #cbd5e1; font-weight:800; color:#64748b;">
                         <span>VALOR TOTAL:</span> <span>R$ 174,80</span>
                     </div>
                 </div>
                 
-                <p style="text-decoration: line-through; color: #ef4444; font-weight: 700; font-size: 1.2rem;">De R$ 174,80</p>
-                <p style="font-weight: 600; font-size: 1.1rem;">Por apenas 7x de</p>
+                <p style="text-decoration: line-through; color: #ef4444; font-weight: 700; font-size: 1.15rem;">De R$ 174,80</p>
+                <p style="font-weight: 600; font-size: 1.1rem; margin-top: 4px;">Por apenas 7x de</p>
                 <div class="price-tag">R$ 8,98</div>
-                <p style="font-size: 1.2rem; margin-bottom: 30px;">ou R$ 54,90 à vista</p>
+                <p style="font-size: 1.2rem; margin-bottom: 30px; font-weight: 600;">ou R$ 54,90 à vista</p>
 
                 <a href="https://go.hotmart.com/O101307592F?dp=1" class="btn" style="width: 100%;">SIM! QUERO MINHA COLUNA SAUDÁVEL</a>
                 
-                <p style="margin-top: 25px; font-size: 0.85rem; color: #94a3b8;">
-                    🔒 Garantia incondicional de 7 dias. Não gostou? Eu devolvo seu dinheiro.
+                <p style="margin-top: 25px; font-size: 0.9rem; color: #64748b;">
+                    🔒 <strong>Garantia incondicional de 7 dias:</strong> Teste os movimentos na sua rotina. Se não sentir melhora ou achar que não é para você, devolvemos 100% do valor em 1 clique.
                 </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Tenho hérnia de disco, protusão ou bico de papagaio. Posso fazer?</summary>
+                    <div class="faq-answer">
+                        Sim. Os 17 movimentos do Guia são exercícios suaves de mobilidade, respiração diafragmática e estabilização sem impacto, baseados na prática clínica. O próprio material também traz uma seção dedicada aos <strong>Sinais de Alerta</strong> (como formigamento, dormência ou perda de força) indicando quando associar com avaliação presencial.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Quanto tempo por dia preciso dedicar?</summary>
+                    <div class="faq-answer">
+                        As <strong>Pausas Ativas</strong> levam apenas 1 a 2 minutos ao lado da sua própria mesa durante o expediente. Já os blocos de <strong>Alongamento</strong> ou <strong>Fortalecimento</strong> levam cerca de 10 minutos para fazer antes ou depois do trabalho.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Preciso comprar cadeira ergonômica ou algum equipamento?</summary>
+                    <div class="faq-answer">
+                        Não. O método foi desenhado para usar o espaço e os itens que você já tem em casa — como livros, almofadas e toalhas — para ajustar a altura do monitor, o apoio lombar e a postura sentada.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Os exercícios têm vídeo ensinando a execução?</summary>
+                    <div class="faq-answer">
+                        Sim. Além das ilustrações passo a passo e da tabela resumo com repetições e tempo no final do Guia, cada bloco (Pausas Ativas, Alongamentos e Fortalecimento) conta com link direto para o vídeo demonstrativo.
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Como e quando recebo o acesso?</summary>
+                    <div class="faq-answer">
+                        Imediatamente após a confirmação do pagamento (no Pix ou cartão a liberação é na hora), você recebe por e-mail o acesso à área da Hotmart para ler no celular, tablet ou computador.
+                    </div>
+                </details>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <a href="https://www.instagram.com/joaopfisioterapeuta/" target="_blank" style="color: white; text-decoration: none; display: inline-block; margin-bottom: 20px;">📸 @joaopfisioterapeuta</a>
-            <p>&copy; 2026 Dr. João Paulo Cardozo. CREFITO 362213-F.</p>
-            <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.5;">Este produto não substitui o acompanhamento médico ou fisioterapêutico presencial.</p>
+            <a href="https://www.instagram.com/joaopfisioterapeuta/" target="_blank" style="color: white; text-decoration: none; display: inline-block; margin-bottom: 16px; font-weight: 600;">📸 @joaopfisioterapeuta</a>
+            <p>&copy; 2026 Dr. João Paulo Cardozo • Fisioterapeuta (CREFITO 362213-F) &amp; Osteopata.</p>
+            <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.6;">Este produto não substitui o acompanhamento médico ou fisioterapêutico presencial.</p>
         </div>
     </footer>
 
     <script>
-        // Lógica do Cronômetro (Mantida conforme original)
-        function formatTime(seconds) {
-            const m = Math.floor(seconds / 60);
-            const s = Math.floor(seconds % 60);
-            return `${m}:${s < 10 ? '0' : ''}${s}`;
-        }
-
-        function getRemainingTime() {
-            const duration = 15 * 60 * 1000;
-            let endTime = localStorage.getItem('offerEndTime');
-            if (!endTime || Date.now() > parseInt(endTime)) {
-                endTime = Date.now() + duration;
-                localStorage.setItem('offerEndTime', endTime);
-            }
-            return Math.max(0, (parseInt(endTime) - Date.now()) / 1000);
-        }
-
-        function updateCountdown() {
-            const remaining = getRemainingTime();
-            const formatted = formatTime(remaining);
-            document.getElementById('countdown').innerText = formatted;
-            document.getElementById('countdown-sticky').innerText = formatted;
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
         window.addEventListener('scroll', function() {
             const sticky = document.querySelector('.sticky-offer');
             if (window.scrollY > 600) sticky.classList.add('show');
