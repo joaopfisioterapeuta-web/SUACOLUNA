@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B455D">
+<title>Coluna em Ação | Dr. João Paulo Cardozo</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#E9F2F5;color:#2B455D;font-family:'Open Sans',sans-serif;font-size:18px;line-height:1.5;padding-bottom:96px}
+header{background:#2B455D;color:#fff;padding:18px 20px 14px;position:sticky;top:0;z-index:5}
+header h1{font-family:Raleway,sans-serif;font-size:26px;margin:0}
+header p{margin:2px 0 0;font-size:15px;opacity:.9}
+main{max-width:560px;margin:0 auto;padding:20px 16px}
+h2{font-family:Raleway,sans-serif;font-size:30px;line-height:1.2;margin:6px 0 10px}
+h3{font-family:Raleway,sans-serif;font-size:22px;margin:22px 0 8px}
+.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 2px 10px rgba(43,69,93,.10)}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:#2E7D9B;color:#fff;font-family:Raleway,sans-serif;font-weight:700;font-size:21px;padding:18px;margin:14px 0;cursor:pointer;text-align:center;text-decoration:none}
+.btn.sec{background:#fff;color:#2B455D;border:2px solid #2E7D9B}
+.btn:active{transform:scale(.99)}
+.dots{display:flex;gap:8px;justify-content:space-between;margin:16px 0}
+.dot{flex:1;aspect-ratio:1;border-radius:50%;background:#fff;border:2px solid #B9D2DC;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;cursor:pointer}
+.dot.done{background:#2E7D9B;color:#fff;border-color:#2E7D9B}
+.dot.now{border-color:#2B455D;border-width:3px}
+.item{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:16px;padding:16px;margin:10px 0;cursor:pointer;box-shadow:0 2px 8px rgba(43,69,93,.08)}
+.item .box{flex:0 0 34px;height:34px;border:3px solid #2E7D9B;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;background:#fff}
+.item.on .box{background:#2E7D9B}
+.item.on .txt{opacity:.65;text-decoration:line-through}
+.item b{display:block;font-size:19px}
+.small{font-size:16px;opacity:.85}
+.tag{display:inline-block;background:#DCEBF1;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700;margin-bottom:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #CFE0E8;display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;padding:10px 2px 12px;font-family:'Open Sans',sans-serif;font-size:14px;font-weight:700;color:#5B7A8D;cursor:pointer}
+nav button span{display:block;font-size:24px;line-height:1.1}
+nav button.on{color:#2B455D}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+.timer{font-family:Raleway,sans-serif;font-size:76px;font-weight:800;text-align:center;margin:10px 0}
+.alert{background:#FFF3E0;border:2px solid #E8A33D;border-radius:16px;padding:18px;margin:14px 0}
+textarea{width:100%;font:inherit;font-size:18px;border:2px solid #B9D2DC;border-radius:14px;padding:14px;min-height:90px}
+.choice{display:block;width:100%;text-align:left;background:#fff;border:2px solid #B9D2DC;border-radius:16px;padding:18px;font:inherit;font-size:20px;font-weight:700;color:#2B455D;margin:10px 0;cursor:pointer}
+.choice.on{border-color:#2E7D9B;background:#EAF4F8}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{padding:9px 6px;border-bottom:1px solid #DCEBF1;text-align:center}
+td:first-child,th:first-child{text-align:left}
+</style>
+</head>
+<body>
+<header><h1>Coluna em Ação</h1><p>7 dias com o Dr. João Paulo Cardozo</p></header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const VIDEOS={pausas:{t:'Pausas Ativas',id:'3lM88hHK73Y',d:'Para fazer na mesa, durante o trabalho.'},
+along:{t:'Alongamentos',id:'y9IrvukNU_0',d:'Para antes ou depois do expediente.'},
+fort:{t:'Fortalecimento',id:'Oqx4Osmjmhg',d:'Para criar estabilidade e força.'}};
+const DIAS=[
+{t:'Consciência e Movimento Leve',pausa:['Rotação suave do pescoço','Elevação e rotação dos ombros'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Estabeleça uma meta de hidratação para hoje, por exemplo 6 a 8 copos',ref:'Como meu corpo reagiu aos primeiros minutos de movimento consciente?',bloco:'pausas'},
+{t:'Espaço que Apoia, Corpo que Responde',pausa:['Abertura de peito','Espreguiçar o corpo todo'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Revise sua estação de trabalho: altura da tela e apoio lombar',ref:'Me sinto mais estável ao sentar após esse ajuste no ambiente?',bloco:'pausas'},
+{t:'Respiração e Estabilidade',pausa:['Inclinação lateral do tronco','Toque nos pés, flexão sentado'],ex:'Prancha no joelho, 2 a 3 vezes de 20 a 30 segundos',hab:'Evite telas 1 hora antes de dormir e priorize um descanso de qualidade',ref:'Sinto diferença na minha energia ao respirar mais profundamente?',bloco:'fort'},
+{t:'Mobilidade e Alívio',pausa:['Rotação de coluna sentado','Gato e camelo'],ex:'Alongamento do flexor do quadril, 2 a 3 vezes por lado',hab:'Faça uma caminhada leve de 15 a 20 minutos',ref:'Como meus quadris e costas responderam à movimentação?',bloco:'along'},
+{t:'Postura com Força',pausa:['Elevação e rotação dos ombros','Abertura de peito'],ex:'Remada com elástico ou peso leve, 2 a 3 séries. Sem elástico, deslize as mãos na mesa',hab:'Faça uma refeição sem distrações, em ritmo tranquilo',ref:'Percebo mais firmeza ou leveza no tronco após esses movimentos?',bloco:'fort'},
+{t:'Soltar, Alongar, Recarregar',pausa:['Espreguiçar lateralmente','Toque nos pés sentado'],ex:'Alongamento das panturrilhas, punhos e antebraços',hab:'Tome um banho morno antes de dormir para facilitar o relaxamento',ref:'Quais partes do meu corpo mais agradeceram a pausa de hoje?',bloco:'along'},
+{t:'Integração e Autonomia',pausa:['Escolha sua pausa favorita da semana e repita 2 vezes ao longo do dia'],ex:'Repita 2 ou 3 dos exercícios que mais funcionaram para você',hab:'Tente dormir 30 minutos mais cedo hoje',ref:'O que eu aprendi sobre meu corpo esta semana que quero levar adiante?',bloco:'pausas'}];
+const PAUSAS=['Rotação suave do pescoço, 20 vezes para cada lado','Elevação e rotação dos ombros, 10 vezes para trás e 10 para frente','Abertura de peito na ponta da cadeira, 5 a 8 repetições','Toque nos pés sentado, 3 vezes de 15 a 20 segundos','Espreguiçar o corpo todo em pé, 2 a 3 vezes','Inclinação lateral do tronco, 2 a 3 vezes para cada lado'];
+const SONO=['Desliguei telas 1 hora antes','Luzes baixas, ambiente relaxante','Evitei café e álcool à noite','Fiz atividade relaxante','Quarto escuro','Temperatura agradável','Ambiente silencioso ou som suave','Cama usada só para dormir','Mantive horário regular','Luz natural de manhã','Evitei refeição pesada à noite','Se acordei, não usei telas','Fiz respiração lenta e relaxamento'];
+let S=JSON.parse(localStorage.getItem('colunaAcao')||'{}');
+S.dia=S.dia||1;S.checks=S.checks||{};S.acordei=S.acordei||{};S.sono=S.sono||{};S.pausas=S.pausas||{};S.revisao=S.revisao||'';
+const save=()=>localStorage.setItem('colunaAcao',JSON.stringify(S));
+const hojeKey=()=>new Date().toISOString().slice(0,10);
+let view='hoje',blocoAtual='pausas',timerInt=null;
+const app=document.getElementById('app');
+function diaFeito(n){const c=S.checks[n]||{};return ['p0','ex','hab'].every(k=>c[k])}
+function dots(){return '<div class="dots">'+DIAS.map((d,i)=>`<div class="dot ${diaFeito(i+1)?'done':''} ${S.dia===i+1?'now':''}" onclick="S.dia=${i+1};save();go('dia')">${diaFeito(i+1)?'✓':i+1}</div>`).join('')+'</div>'}
+function item(k,titulo,sub,store){const on=store[k];return `<div class="item ${on?'on':''}" onclick="toggle('${k}')"><div class="box">${on?'✓':''}</div><div class="txt"><b>${titulo}</b><span class="small">${sub||''}</span></div></div>`}
+let storeAtual=null;
+function toggle(k){storeAtual[k]=!storeAtual[k];save();render()}
+function go(v){view=v;clearInterval(timerInt);render();window.scrollTo(0,0)}
+function render(){
+ const nav=[['hoje','🏠','Hoje'],['dia','📅','Plano'],['pausas','⏸️','Pausas'],['sono','🌙','Sono'],['progresso','📈','Progresso']];
+ document.getElementById('nav').innerHTML=nav.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
+ const d=DIAS[S.dia-1];
+ if(view==='hoje'){
+  const h=new Date().getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+  app.innerHTML=`<h2>${saud}. Dia ${S.dia} de 7.</h2><p class="small">Um passo de cada vez. Hoje o foco é: <b>${d.t}</b>.</p>${dots()}
+  <div class="card"><span class="tag">Agora</span><h3 style="margin-top:4px">${S.acordei[S.dia]?'Pausa de 1 minuto':'Como você acordou hoje?'}</h3>
+  <p>${S.acordei[S.dia]?'Levante, varie de posição e faça uma pausa curta. Sua coluna agradece.':'Trinta segundos para registrar como a coluna acordou. Isso ajuda você a enxergar a semana.'}</p>
+  <button class="btn" onclick="go('${S.acordei[S.dia]?'pausas':'acordei'}')">${S.acordei[S.dia]?'Fazer minha pausa de 1 minuto':'Começar agora'}</button></div>
+  <div class="card"><span class="tag">Dia ${S.dia}</span><h3 style="margin-top:4px">${d.t}</h3><p class="small">Pausa, exercício, hábito e reflexão. Cerca de 10 minutos, ou 2 no dia corrido.</p>
+  <button class="btn sec" onclick="go('dia')">Ver o dia de hoje</button></div>
+  <button class="btn sec" onclick="go('seguranca')">Sinais de alerta e suporte</button>`;
+ }
+ if(view==='acordei'){
+  const a=S.acordei[S.dia]||{};
+  app.innerHTML=`<h2>Como você acordou?</h2><p class="small">Dia ${S.dia} de 7. Toque numa opção.</p>
+  ${['Travada','Mais ou menos','Solta'].map(o=>`<button class="choice ${a.coluna===o?'on':''}" onclick="acord('coluna','${o}')">${o}</button>`).join('')}
+  <h3>Dormiu bem?</h3>${['Sim','Mais ou menos','Mal'].map(o=>`<button class="choice ${a.sono===o?'on':''}" onclick="acord('sono','${o}')">${o}</button>`).join('')}
+  <div class="alert"><b>Algum sinal de alerta?</b><p class="small">Dor descendo para a perna, formigamento, dormência ou perda de força.</p>
+  <button class="btn sec" onclick="go('seguranca')">Sim, quero orientação</button>
+  <button class="btn" onclick="acord('alerta','não');go('dia')">Não, seguir para o dia</button></div>`;
+ }
+ if(view==='dia'){
+  storeAtual=S.checks[S.dia]=S.checks[S.dia]||{};
+  app.innerHTML=`<span class="tag">Dia ${S.dia} de 7</span><h2>${d.t}</h2>${dots()}
+  <h3>Pausa ativa</h3>${d.pausa.map((p,i)=>item('p'+i,p,'Durante o expediente, sem pressa',storeAtual)).join('')}
+  <h3>Exercício em casa</h3>${item('ex',d.ex,'Com controle e atenção à respiração',storeAtual)}
+  <button class="btn sec" onclick="blocoAtual='${d.bloco}';go('bloco')">Ver vídeo do bloco</button>
+  <h3>Hábito do dia</h3>${item('hab',d.hab,'',storeAtual)}
+  <h3>Reflexão</h3><div class="card"><p>${d.ref}</p></div>
+  <div class="card"><b>Dia corrido?</b><p class="small">Versão mínima de 2 minutos: uma pausa de 1 minuto e o exercício do dia. Vale do mesmo jeito.</p>
+  <button class="btn" onclick="go('pausas')">Fazer a versão de 2 minutos</button></div>
+  ${diaFeito(S.dia)?`<div class="card"><h3 style="margin-top:0">Dia ${S.dia} feito. Muito bem.</h3><p class="small">${S.dia<7?'Amanhã: '+DIAS[S.dia].t+'.':'Você fechou a semana. Veja sua revisão no Progresso.'}</p>${S.dia<7?`<button class="btn" onclick="S.dia++;save();go('hoje')">Ir para o Dia ${S.dia+1}</button>`:''}</div>`:''}`;
+ }
+ if(view==='bloco'){
+  const v=VIDEOS[blocoAtual];
+  app.innerHTML=`<span class="tag">Vídeo do bloco</span><h2>${v.t}</h2><p class="small">${v.d}</p>
+  <iframe src="https://www.youtube.com/embed/${v.id}" allowfullscreen title="${v.t}"></iframe>
+  <p class="small">Se doer ou irradiar para a perna, pare e recue. Veja os sinais de alerta.</p>
+  <button class="btn" onclick="go('dia')">Feito, voltar ao dia</button>
+  <button class="btn sec" onclick="go('seguranca')">Doeu ou irradiou</button>
+  <h3>Outros blocos</h3>${Object.keys(VIDEOS).map(k=>`<button class="choice" onclick="blocoAtual='${k}';render()">${VIDEOS[k].t}</button>`).join('')}`;
+ }
+ if(view==='pausas'){
+  const k=hojeKey();S.pausas[k]=S.pausas[k]||0;
+  const p=PAUSAS[S.pausas[k]%PAUSAS.length];
+  app.innerHTML=`<h2>Pausa de 1 minuto</h2><p class="small">A melhor postura é sempre a próxima. Ideal a cada 30 a 60 minutos de trabalho.</p>
+  <div class="card"><span class="tag">Pausa ${S.pausas[k]+1} de hoje</span><h3 style="margin-top:4px">${p}</h3>
+  <div class="timer" id="timer">1:00</div>
+  <button class="btn" id="tbtn" onclick="startTimer()">Começar</button>
+  <button class="btn sec" onclick="S.pausas['${k}']++;save();render()">Feito, próxima pausa</button></div>
+  <p class="small">Pausas feitas hoje: <b>${S.pausas[k]}</b></p>
+  <button class="btn sec" onclick="blocoAtual='pausas';go('bloco')">Ver o vídeo das pausas</button>`;
+ }
+ if(view==='sono'){
+  const k=hojeKey();storeAtual=S.sono[k]=S.sono[k]||{};
+  const feitos=SONO.filter((s,i)=>storeAtual['s'+i]).length;
+  app.innerHTML=`<h2>Sono e coluna</h2><p class="small">Checklist da noite. Marque o que fez hoje, sem cobrança. ${feitos} de ${SONO.length} marcados.</p>
+  ${SONO.map((s,i)=>item('s'+i,s,'',storeAtual)).join('')}
+  <div class="card"><b>Noite difícil?</b><p class="small">Se acordar no meio da noite, evite o celular. Respire devagar por alguns minutos. Se não dormir em 20 minutos, levante, faça algo calmo e volte para a cama.</p></div>`;
+ }
+ if(view==='progresso'){
+  app.innerHTML=`<h2>Seu progresso</h2>${dots()}
+  <div class="card"><table><tr><th>Dia</th><th>Pausa</th><th>Exercício</th><th>Hábito</th><th>Acordou</th></tr>
+  ${DIAS.map((d,i)=>{const c=S.checks[i+1]||{},a=S.acordei[i+1]||{};const m=v=>v?'✓':'·';return `<tr><td>${i+1}. ${d.t}</td><td>${m(c.p0)}</td><td>${m(c.ex)}</td><td>${m(c.hab)}</td><td>${a.coluna||'·'}</td></tr>`}).join('')}</table></div>
+  <h3>Revisão do Dia 7</h3><div class="card"><p class="small">O que você aprendeu sobre seu corpo esta semana que quer levar adiante?</p>
+  <textarea id="rev" placeholder="Escreva aqui, do seu jeito">${S.revisao}</textarea>
+  <button class="btn" onclick="S.revisao=document.getElementById('rev').value;save();alert('Revisão salva neste aparelho.')">Salvar revisão</button>
+  <button class="btn sec" onclick="if(confirm('Recomeçar o plano do Dia 1? Seu progresso atual será apagado deste aparelho.')){localStorage.removeItem('colunaAcao');location.reload()}">Recomeçar a semana</button></div>`;
+ }
+ if(view==='seguranca'){
+  app.innerHTML=`<h2>Sinais de alerta</h2>
+  <div class="alert"><b>Pare e procure avaliação se tiver:</b><p>Dor descendo para a perna, formigamento, dormência ou perda de força. Dor que não melhora após 2 semanas. Dor que piora à noite ou atrapalha o sono. Dificuldade em tarefas básicas do dia a dia.</p></div>
+  <div class="card"><p>Este aplicativo organiza sua rotina e não substitui uma avaliação profissional. Cada corpo responde de um jeito, e resultado nenhum é garantido aqui. O que a gente busca é constância, movimento e atenção.</p>
+  <p><b>Dr. João Paulo Cardozo</b><br>Fisioterapeuta, CREFITO 362213-F<br>Em formação em osteopatia</p>
+  <a class="btn" href="https://www.instagram.com/joaopfisioterapeuta" target="_blank" rel="noopener">Falar com o João no Instagram</a>
+  <button class="btn sec" onclick="go('hoje')">Voltar</button></div>`;
+ }
+}
+function acord(k,v){S.acordei[S.dia]=S.acordei[S.dia]||{};S.acordei[S.dia][k]=v;save();render()}
+function startTimer(){let s=60;const el=document.getElementById('timer'),b=document.getElementById('tbtn');b.disabled=true;b.textContent='Respira e se move...';
+ clearInterval(timerInt);timerInt=setInterval(()=>{s--;el.textContent='0:'+String(s).padStart(2,'0');
+ if(s<=0){clearInterval(timerInt);el.textContent='Feito';b.disabled=false;b.textContent='Começar de novo';if(navigator.vibrate)navigator.vibrate(200)}},1000)}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
