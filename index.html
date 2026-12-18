@@ -1,40 +1,14 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema Coluna Saudável | Dr. João Paulo Cardozo</title>
-    
-    <meta name="description" content="Destrave sua coluna no home office em 7 dias com o método prático do Dr. João Paulo Cardozo. Guia visual com 17 movimentos + Vídeos demonstrativos." />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17843576021"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-17843576021');
-    </script>
-
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1535063944450903');
-    fbq('track', 'PageView');
-    </script>
-    
-    <style>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Prático para uma Coluna Saudável no Home Office | Dr. João Paulo Cardozo</title>
+<meta name="description" content="Guia prático com pausas de 1 minuto, 17 movimentos suaves e Plano de 7 Dias Coluna em Ação. Cerca de 10 minutos por dia, sem equipamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17843576021"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-17843576021');</script>
+<!-- Pixel Guia Tornozelo já existente na página atual, mantido sem alteração -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1535063944450903');fbq('track','PageView');</script>
+<style>
         :root {
-            --primary: #0284c7;
+            --primary: #0369a1;
             --primary-dark: #0369a1;
             --secondary: #1e293b;
             --dark-slate: #0f172a;
@@ -42,7 +16,7 @@
             --bg-light: #f8fafc;
             --white: #ffffff;
             --accent: #f59e0b;
-            --success: #16a34a;
+            --success: #15803d;
             --danger: #dc2626;
             --google-blue: #4285F4;
         }
@@ -56,9 +30,10 @@
         body {
             font-family: 'Inter', sans-serif;
             color: var(--secondary);
-            line-height: 1.7; 
+            line-height: 1.7;
+            font-size: 17px;
             background-color: var(--bg-light);
-            padding-bottom: 80px;
+            padding-bottom: 96px;
         }
 
         h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; font-weight: 700; line-height: 1.3; letter-spacing: -0.5px; }
@@ -73,7 +48,7 @@
             width: 100%;
             background: var(--white);
             border-top: 3px solid var(--primary);
-            padding: 14px 20px;
+            padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
             box-shadow: 0 -5px 20px rgba(0,0,0,0.12);
             z-index: 1000;
             display: flex;
@@ -87,7 +62,7 @@
         .sticky-offer.show { transform: translateY(0); }
 
         .sticky-content { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
-        .sticky-label { font-weight: 600; color: var(--secondary); font-size: 0.95rem; }
+        .sticky-label { font-weight: 600; color: var(--secondary); font-size: 1rem; }
         .sticky-price { font-weight: 800; font-size: 1.35rem; color: var(--primary); }
 
         .btn-sticky {
@@ -98,13 +73,13 @@
             text-decoration: none;
             font-weight: 700;
             text-transform: uppercase;
-            font-size: 0.9rem;
+            font-size: 1rem;
             animation: pulse 2s infinite;
         }
 
         /* HERO */
         .hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.95)), url('foto-dor.jpg.png');
+            background: linear-gradient(rgba(15, 23, 42, 0.86), rgba(15, 23, 42, 0.95)), url('foto-dor-web.jpg');
             background-size: cover;
             background-position: center;
             color: var(--white);
@@ -112,10 +87,10 @@
             text-align: center;
             border-bottom: 6px solid var(--primary);
         }
-        .hero .badge { background: var(--accent); color: #000; padding: 6px 18px; border-radius: 50px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 22px; display: inline-block; letter-spacing: 0.4px; }
+        .hero .badge { background: var(--accent); color: #000; padding: 6px 18px; border-radius: 50px; font-weight: 800; font-size: 1rem; text-transform: uppercase; margin-bottom: 22px; display: inline-block; letter-spacing: 0.4px; }
         .hero h1 { font-size: 3rem; margin-bottom: 24px; max-width: 940px; margin-left: auto; margin-right: auto; }
         .hero p { font-size: 1.2rem; margin-bottom: 35px; max-width: 820px; margin-left: auto; margin-right: auto; opacity: 0.95; line-height: 1.65; }
-        .hero-subnote { margin-top: 18px; font-size: 0.9rem; color: #cbd5e1; }
+        .hero-subnote { margin-top: 18px; font-size: 1rem; color: #cbd5e1; }
 
         .btn {
             display: inline-block;
@@ -130,7 +105,7 @@
             box-shadow: 0 10px 25px rgba(22, 163, 74, 0.4);
             text-transform: uppercase;
         }
-        .btn:hover { transform: translateY(-4px); background-color: #15803d; }
+        .btn:hover { transform: translateY(-4px); background-color: #166534; }
         
         @keyframes pulse {
             0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7); }
@@ -145,7 +120,7 @@
         /* PAIN GRID */
         .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
         .myth-list { list-style: none; margin: 20px 0; }
-        .myth-list li { background: white; padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #e2e8f0; font-size: 0.98rem; color: var(--text-body); }
+        .myth-list li { background: white; padding: 16px 20px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #e2e8f0; font-size: 1rem; color: var(--text-body); }
         .highlight-box { background-color: #fff7ed; border-left: 6px solid var(--accent); padding: 22px; border-radius: 8px; margin-top: 24px; }
 
         /* TEST DRIVE VIDEO BOX */
@@ -188,7 +163,7 @@
         /* SOLUTION & CHAPTERS */
         .split-content { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 50px; align-items: start; }
         .benefit-card { background: var(--white); padding: 22px 24px; border-radius: 12px; margin-bottom: 16px; border-left: 5px solid var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .benefit-card p { color: var(--text-body); font-size: 0.96rem; margin-top: 4px; }
+        .benefit-card p { color: var(--text-body); font-size: 1rem; margin-top: 4px; }
 
         /* AUTHORITY */
         .author-box { display: flex; align-items: center; gap: 40px; background: #f0f9ff; padding: 50px; border-radius: 25px; border: 1px solid #bae6fd; }
@@ -228,14 +203,14 @@
             font-weight: bold;
             color: var(--secondary);
         }
-        .review-info h5 { margin: 0; font-size: 0.95rem; }
-        .review-stars { color: #f59e0b; font-size: 0.9rem; }
-        .review-text { font-size: 0.94rem; color: #475569; font-style: italic; }
+        .review-info h5 { margin: 0; font-size: 1rem; }
+        .review-stars { color: #f59e0b; font-size: 1rem; }
+        .review-text { font-size: 1rem; color: #475569; font-style: italic; }
         .google-brand {
             display: flex;
             align-items: center;
             gap: 6px;
-            font-size: 0.8rem;
+            font-size: 1rem;
             color: #64748b;
             margin-top: 15px;
             padding-top: 15px;
@@ -249,13 +224,13 @@
         }
         .bonus-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
         .bonus-card { background: #1e293b; color: white; padding: 40px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.12); display: flex; flex-direction: column; justify-content: space-between; }
-        .bonus-tag { background: var(--accent); color: #000; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 800; margin-bottom: 20px; display: inline-block; align-self: center; }
+        .bonus-tag { background: var(--accent); color: #000; padding: 5px 15px; border-radius: 50px; font-size: 1rem; font-weight: 800; margin-bottom: 20px; display: inline-block; align-self: center; }
         .bonus-img { max-width: 200px; margin: 0 auto 20px; border-radius: 8px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
 
         /* OFFER BOX */
         .offer-box { background: white; border: 4px solid var(--primary); border-radius: 30px; padding: 50px; max-width: 800px; margin: 0 auto; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
         .value-stack { background: #f8fafc; padding: 22px; border-radius: 15px; margin: 30px 0; text-align: left; border: 1px solid #e2e8f0; }
-        .stack-item { display: flex; justify-content: space-between; gap: 15px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 0.98rem; }
+        .stack-item { display: flex; justify-content: space-between; gap: 15px; padding: 12px 0; border-bottom: 1px solid #e2e8f0; font-size: 1.05rem; }
         .price-tag { font-size: 4rem; color: var(--success); font-weight: 800; line-height: 1.1; }
 
         /* FAQ SECTION */
@@ -288,7 +263,7 @@
         .faq-answer {
             padding: 0 24px 20px;
             color: var(--text-body);
-            font-size: 0.96rem;
+            font-size: 1rem;
             border-top: 1px solid #e2e8f0;
             padding-top: 16px;
         }
@@ -316,340 +291,149 @@
             .price-tag { font-size: 3rem; }
             .reviews-grid { grid-template-columns: 1fr; }
             .sticky-label { display: none; }
+            section { padding: 48px 0; }
+            body { padding-bottom: 120px; }
+            .split-content img { max-width: 320px; margin-left: auto; margin-right: auto; }
         }
-    </style>
-</head>
+    
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px}
+.card ul{padding-left:20px;color:var(--text-body)}
+.yes{border-top:6px solid var(--success)} .no{border-top:6px solid var(--danger)}
+.alert{background:#fef2f2;border-left:6px solid var(--danger);padding:22px;border-radius:8px}
+.cta-note{font-size:1rem;color:#cbd5e1;margin-top:14px}
+.hero-visual{display:flex;gap:18px;justify-content:center;align-items:flex-start;margin:38px auto 6px;max-width:820px}
+.hero-visual figure{margin:0;flex:1;min-width:0}
+.hero-visual img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:16px;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.hero-visual figure.capa{flex:.72}
+.hero-visual figure.capa img{aspect-ratio:684/1068;object-fit:contain;background:#fff}
+.hero-visual figcaption{font-size:1rem;color:#cbd5e1;margin-top:10px}
+@media(max-width:700px){.hero-visual{gap:10px}.hero-visual figcaption{font-size:1rem}}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+.recebe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+.recebe-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;text-align:center}
+.recebe-card img{width:100%;height:210px;object-fit:contain;background:#f8fafc;border-radius:10px}
+.recebe-card img.cover{object-fit:cover}
+.recebe-card h3{font-size:1.05rem;margin:14px 0 6px}
+.recebe-card p{font-size:1rem;color:var(--text-body);line-height:1.5}
+@media(max-width:900px){.recebe-grid{grid-template-columns:repeat(2,1fr)}.recebe-card img{height:170px}}
+</style></head>
 <body>
+<!-- PROPOSTA PARA APROVAÇÃO DO JOÃO: testar garantia de 14 dias no piloto. Texto visível mantém 7 dias até a Hotmart ser alterada. -->
+<div class="sticky-offer"><div class="sticky-content"><div class="sticky-label">Guia da Coluna Saudável + bônus do sono</div><div class="sticky-price">R$ 54,90 à vista</div></div><a href="https://go.hotmart.com/O101307592F?dp=1" class="btn-sticky">QUERO MEU ACESSO</a></div>
+<header class="hero"><div class="container">
+<span class="badge">Guia prático de fisioterapeuta, com vídeos e plano de 7 dias</span>
+<h1>Você passa o dia sentado e a coluna reclama? Ou acorda todo travado?</h1>
+<p>Eu juntei num guia só as orientações que mais passo no consultório, para quem trabalha sentado e para quem já passou dos 45 e convive com rigidez e dor. São uns 10 minutos por dia, sem equipamento nenhum.</p>
+<a href="https://go.hotmart.com/O101307592F?dp=1" class="btn">QUERO O GUIA POR R$ 54,90</a>
+<p class="cta-note">Você paga uma vez só, sem assinatura. Assim que o pagamento for confirmado, o acesso chega no seu e-mail pela Hotmart. Tem garantia de 7 dias e sai por menos que uma sessão presencial típica.</p>
+<p class="hero-subnote">São 32 páginas ilustradas, 3 vídeos demonstrativos, um para cada bloco, e o bônus Sono e Coluna Saudável. Dr. João Paulo Cardozo, CREFITO 362213-F.</p>
+</div></header>
 
-    <div class="sticky-offer">
-        <div class="sticky-content">
-            <div class="sticky-label">Guia Completo + Vídeos + 2 Bônus</div>
-            <div class="sticky-price">R$ 54,90 à vista</div>
-        </div>
-        <a href="https://go.hotmart.com/O101307592F?dp=1" class="btn-sticky">QUERO MEU ACESSO</a>
-    </div>
+<section style="padding:56px 0 10px"><div class="container">
+<h2 class="section-title" style="margin-bottom:12px">Uma espiadinha no que você <span>recebe</span></h2>
+<p style="text-align:center;max-width:760px;margin:0 auto 30px;color:var(--text-body)">O que eu passo no consultório, organizado para você saber o que fazer em cada dia.</p>
+<div class="recebe-grid">
+<div class="recebe-card"><img loading="lazy" src="print-capa.png" alt="Capa do Guia"><h3>O Guia completo</h3><p>32 páginas ilustradas com os 17 movimentos. Para saber o que fazer quando a coluna reclama.</p></div>
+<div class="recebe-card"><img loading="lazy" class="cover" src="https://img.youtube.com/vi/aNlPcTjfkVM/hqdefault.jpg" alt="Vídeo de demonstração do exercício"><h3>3 vídeos para fazer junto</h3><p>Um vídeo para cada bloco dos 17 movimentos. Você aperta o play, me vê fazendo e faz junto.</p></div>
+<div class="recebe-card"><img loading="lazy" src="print-plano7dias.png" alt="Plano de 7 Dias Coluna em Ação"><h3>Plano de 7 Dias “Coluna em Ação”</h3><p>Rotina da semana pronta, dia por dia. Uns 10 minutos por dia.</p></div>
+<div class="recebe-card"><img src="bonus-sono.png" loading="lazy" alt="Bônus Sono e Coluna Saudável"><h3>Bônus do sono</h3><p>Checklist da noite e plano da semana, para cuidar do sono junto com a coluna.</p></div>
+</div>
+<p style="text-align:center;margin-top:32px"><a href="https://go.hotmart.com/O101307592F?dp=1" class="btn">QUERO O GUIA POR R$ 54,90</a></p>
+</div></section>
 
-    <header class="hero">
-        <div class="container">
-            <span class="badge">Guia Prático + Vídeos Demonstrativos • Home Office &amp; Escritório</span>
-            <h1>Você não precisa de uma cadeira de R$ 5 mil — nem ficar "reto como uma estátua" — para acabar com a dor no fim do expediente.</h1>
-            <p>Aplique o protocolo fisioterapêutico de 7 dias com <strong>17 movimentos rápidos</strong> e ajustes simples no seu espaço de trabalho para destravar o pescoço, os ombros e a lombar em poucos minutos por dia — sem depender de analgésicos.</p>
-            <a href="#metodo" class="btn">QUERO DESTRAVAR MINHA COLUNA</a>
-            <p class="hero-subnote">Acesso imediato • R$ 54,90 à vista ou 7x de R$ 8,98 • Garantia de 7 dias</p>
-        </div>
-    </header>
+<section><div class="container">
+<h2 class="section-title">Vê se você se reconhece <span>aqui</span></h2>
+<div class="two-col">
+<div class="card"><h3>Quem trabalha sentado</h3><ul><li>“Eu tento sentar certo o dia inteiro… e mesmo assim dói.”</li><li>Depois do almoço começa aquela queimação entre os ombros. Ou a lombar trava.</li><li>Você toma um remédio, melhora um pouco e a dor volta. Aí fica a dúvida: é a cadeira, é a postura ou é falta de movimento?</li><li>Alongar todo dia você já tentou. E a dor continua lá.</li></ul></div>
+<div class="card"><h3>Rigidez e dor depois dos 45</h3><ul><li>Acorda com a coluna travada, mesmo dormindo bem.</li><li>Para levantar da cama ou da cadeira, precisa de um tempinho até “destravar”.</li><li>Bate um medo de fazer exercício e piorar. E outro, de ir perdendo autonomia com o tempo.</li><li>O que você quer é uma rotina leve, em casa, no seu ritmo.</li></ul></div>
+</div>
+<div class="highlight-box"><p>Uma coisa que eu repito muito no consultório: sua coluna é forte e se adapta. O problema, na maioria das vezes, é ficar horas na mesma posição. A melhor postura é sempre a próxima.</p></div>
+</div></section>
 
-    <div style="background: #fff7ed; padding: 50px 20px; text-align: center; border-bottom: 1px solid #fed7aa;">
-        <div class="container" style="max-width: 900px;">
-            <p style="font-weight: 700; color: #c2410c; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; margin-bottom: 10px;">Pare e responda rápido:</p>
-            <h3 style="font-size: 1.65rem; color: #431407; margin-bottom: 20px;">Você começa o dia bem, mas depois do almoço já sente aquela "queimação" entre os ombros ou a lombar travada?</h3>
-            
-            <div style="font-size: 1.12rem; color: #7c2d12; line-height: 1.65; max-width: 800px; margin: 0 auto;">
-                <p><strong>Passar 6, 8 ou 10 horas sentado na frente da tela cria um ciclo previsível: no meio da tarde o pescoço pesa, os ombros sobem de tensão e tudo o que você quer é deitar no sofá.</strong></p>
-                <br>
-                <p>Eu reuni anos de prática clínica neste Guia Digital ilustrado para você destravar seu corpo com pausas de 1 minuto e ajustar sua mesa com o que você já tem em casa — tudo baseado em evidências e nas orientações que passo diariamente aos meus pacientes.</p>
-            </div>
-        </div>
-    </div>
+<section style="background:#fff"><div class="container">
+<h2 class="section-title">Para quem esse Guia <span>serve</span></h2>
+<div class="two-col">
+<div class="card yes"><h3>Serve para você se</h3><ul><li>Você passa horas sentado, em casa ou no escritório.</li><li>O pescoço, os ombros ou a lombar vivem tensos, duros ou incomodando.</li><li>Você quer saber o que fazer no dia a dia sem ter que montar a rotina sozinho.</li><li>Você prefere movimento suave, sem impacto e sem comprar equipamento.</li></ul></div>
+<div class="card no"><h3>Agora, não serve se</h3><ul><li>Você está procurando diagnóstico ou tratamento individual. O Guia não substitui uma avaliação presencial.</li><li>Você está numa crise forte, ou a dor desce para a perna, com formigamento, dormência ou fraqueza.</li><li>Junto da dor tem febre, perda de peso sem explicação ou mudança para urinar ou evacuar. Nesse caso, procure avaliação primeiro.</li><li>Você espera promessa de cura ou prazo garantido. Isso aqui não tem. Não faço milagre.</li></ul></div>
+</div></div></section>
 
-    <section class="pain-section">
-        <div class="container">
-            <h2 class="section-title">Trabalhar em casa não precisa ser um<br><span>sacrifício para sua coluna</span>.</h2>
-            <div class="pain-grid">
-                <div class="image">
-                    <img src="foto-postura.jpg.png" alt="Exemplo de postura tensa no computador">
-                    <p style="text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 15px;">A tensão acumulada não é falta de força — é falta de variação e movimento.</p>
-                </div>
-                <div class="text">
-                    <p style="margin-bottom: 15px;">A dor no fim do dia raramente significa que sua coluna está "fraca" ou "estragada". Ela é uma estrutura forte e resiliente, mas sofre quando passa horas seguidas congelada na mesma posição.</p>
-                    
-                    <ul class="myth-list">
-                        <li><strong>Mito 1 — "Preciso manter a postura perfeita":</strong> Ficar travado "reto" cansa a musculatura tanto quanto ficar curvado. Na clínica, a regra é simples: <u>a melhor postura é sempre a próxima</u>.</li>
-                        <li><strong>Mito 2 — "Preciso comprar equipamento caro":</strong> Antes de gastar dinheiro, você aprende a usar livros, almofadas e toalhas que já tem em casa para regular tela, apoio lombar e altura dos braços.</li>
-                    </ul>
+<section id="metodo"><div class="container">
+<h2 class="section-title">Alongamento sozinho <span>não resolveu?</span></h2>
+<p style="text-align:center;max-width:820px;margin:0 auto 35px;color:var(--text-body)">Se você alonga todo dia e a dor continua, provavelmente está faltando o resto. Variar de posição durante o dia. Ajustar a mesa. Fazer pausas curtas. E fortalecer um pouco, com estabilidade. No Guia eu organizei tudo isso numa rotina simples de seguir.</p>
+<div class="test-drive-container"><div><h4 style="color:var(--primary);font-size:1.3rem;margin-bottom:15px">Testa aí agora: abertura de peito, 30 segundos</h4><p style="color:var(--text-body);margin-bottom:14px">Antes de testar: se você estiver numa crise forte, ou se a dor desce para a perna, não faz esse teste agora. Procura avaliação primeiro.</p><ol style="padding-left:20px;color:var(--text-body)"><li>Senta mais na ponta da cadeira e coloca as mãos atrás da cabeça.</li><li>Puxa o ar e leva os cotovelos para trás, abrindo o peito.</li><li>Solta o ar e relaxa os ombros. Repete de 5 a 8 vezes.</li></ol><p style="margin-top:15px;color:var(--text-body)">Esse é só 1 dos 17 movimentos do Guia. E atenção: se algum movimento fizer a dor descer para a perna ou der formigamento, para e recua.</p></div>
+<div><div class="shorts-wrapper"><iframe src="https://www.youtube.com/embed/aNlPcTjfkVM?rel=0&modestbranding=1&playsinline=1" title="Exercício Abertura de Peito" allowfullscreen></iframe></div></div></div>
 
-                    <div class="highlight-box">
-                        <p><strong>Fato Clínico:</strong> Pequenas pausas ativas de 1 minuto a cada 30–60 minutos são muito mais eficazes para prevenir crises do que horas de repouso depois que a dor já apareceu.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="split-content"><div><img loading="lazy" src="print-capa.png" alt="Capa do Guia"><div style="margin-top:20px;background:#fff;padding:15px;border-radius:12px;border:1px solid #e2e8f0"><img loading="lazy" src="ergonomia.png" alt="Ajuste ergonômico com livros"><p style="font-size:1rem;text-align:center;margin-top:10px;color:var(--text-body)">Dá para ajustar cadeira, monitor e apoio da lombar com livro, almofada e toalha.</p></div></div>
+<div><h3 style="margin-bottom:20px">O que você vai encontrar lá dentro</h3>
+<div class="benefit-card"><strong>Ajuste da mesa sem gastar nada</strong><p>Altura da tela, joelhos, braços e apoio para a lombar. Tudo com o que você já tem em casa.</p></div>
+<div class="benefit-card"><strong>6 pausas de 1 minuto</strong><p>Para fazer na própria mesa, a cada 30 a 60 minutos. Um dos 3 vídeos mostra esse bloco inteiro.</p></div>
+<div class="benefit-card"><strong>5 alongamentos para aliviar a tensão</strong><p>Pescoço, peito, quadril, punhos e panturrilha. Outro dos 3 vídeos mostra esse bloco.</p></div>
+<div class="benefit-card"><strong>6 exercícios de força e estabilidade</strong><p>Respiração, ponte, prancha apoiando o joelho, gato e camelo, rotação do tronco. A remada tem uma versão sem elástico, deslizando as mãos na mesa ou usando uma toalha.</p></div>
+<div class="benefit-card"><strong>Plano de 7 Dias “Coluna em Ação”</strong><p>Ele já vem dentro do Guia. É um roteiro dia a dia, com pausa, exercício e hábito, em uns 10 minutos por dia.</p></div>
+<div class="benefit-card"><strong>Hábitos e sinais de alerta</strong><p>Sono, água, estresse. E o principal: quando é hora de procurar avaliação presencial.</p></div>
+</div></div>
+</div></section>
 
-    <section class="solution-section" id="metodo">
-        <div class="container">
-            <h2 class="section-title">O Sistema <span>Coluna Saudável</span></h2>
-            
-            <div class="test-drive-container">
-                <div class="test-drive-text">
-                    <h4 style="color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 1.3rem;">
-                        🧪 Faça agora 1 dos movimentos do Guia (30 segundos):
-                    </h4>
-                    <p style="margin-bottom: 15px; color: var(--text-body);">Aí mesmo, sentado na sua cadeira:</p>
-                    <ol style="padding-left: 20px; color: var(--text-body); margin-bottom: 20px;">
-                        <li style="margin-bottom: 10px;">Sente-se mais na ponta da cadeira e coloque as mãos atrás da cabeça.</li>
-                        <li style="margin-bottom: 10px;">Inspire fundo e leve os cotovelos para trás, abrindo o peito para o teto.</li>
-                        <li>Solte o ar relaxando os ombros e repita de 5 a 8 vezes.</li>
-                    </ol>
-                    <p style="font-weight: 700; color: var(--success); font-size: 1.05rem;">
-                        <span style="font-size: 1.4rem;">👆</span> Assista ao vídeo ao lado para ver a execução perfeita!
-                    </p>
-                </div>
-                
-                <div style="width: 100%;">
-                    <div class="shorts-wrapper">
-                        <iframe 
-                            src="https://www.youtube.com/embed/aNlPcTjfkVM?rel=0&modestbranding=1&playsinline=1" 
-                            title="Exercício Abertura de Peito" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
-                    </div>
+<section style="background:#fff"><div class="container">
+<div class="author-box"><img loading="lazy" src="foto-jp.jpg.png" alt="Dr. João Paulo Cardozo" class="author-img"><div><h3>Quem fez esse Guia fui eu</h3><p style="color:var(--primary);font-weight:800;margin-bottom:12px">Dr. João Paulo Cardozo, fisioterapeuta (CREFITO 362213-F), em formação em osteopatia</p><p style="color:var(--text-body)">No consultório eu atendo muita gente que trabalha sentada e muita gente que convive com rigidez e dor todo dia. As orientações se repetiam tanto que eu resolvi juntar tudo num guia só. É um material digital, dá para usar em qualquer lugar do Brasil, encaixando na sua rotina. Só não confunde: ele não substitui uma avaliação individual.</p></div></div>
+<h2 class="section-title" style="font-size:2rem;margin-top:70px">O que falam do meu atendimento</h2>
+<p style="text-align:center;color:var(--text-body);max-width:760px;margin:-25px auto 10px">Avaliações do meu atendimento presencial no Google.</p>
+<div class="reviews-grid">
+<div class="review-card"><div><div class="review-header"><div class="review-avatar">G</div><div class="review-info"><h5>Gabriele de Castro</h5><div class="review-stars">★★★★★</div></div></div><p class="review-text">“Profissional extremamente qualificado! Ficamos impressionados com a atenção e resultado obtido com João Paulo.”</p></div><div class="google-brand">Avaliação do consultório no Google</div></div>
+<div class="review-card"><div><div class="review-header"><div class="review-avatar">M</div><div class="review-info"><h5>Marcelly Oliveira</h5><div class="review-stars">★★★★★</div></div></div><p class="review-text">“Já tive experiência com outros fisioterapeutas… mas com o zelo, profissionalismo e atenção do João, nunca achei!”</p></div><div class="google-brand">Avaliação do consultório no Google</div></div>
+<div class="review-card"><div><div><div class="review-header"><div class="review-avatar">N</div><div class="review-info"><h5>Nobre Hynaia</h5><div class="review-stars">★★★★★</div></div></div><p class="review-text">“Excelente fisioterapeuta! Sempre atencioso, cuidadoso. Super recomendo! Atendimento impecável.”</p></div><div class="google-brand">Avaliação do consultório no Google</div></div>
+</div>
+<p style="text-align:center;margin-top:25px"><a href="https://www.google.com/search?q=Fisioterapeuta+Jo%C3%A3o+Paulo+Cardozo" target="_blank" style="color:#64748b">Ver avaliações no Google</a></p>
+</div></section>
 
-                    <div style="background-color: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 5px solid #2ecc71; margin-top: 15px;">
-                        <p style="margin: 0; color: #333; font-size: 0.95rem; line-height: 1.5;">
-                            <strong>⚠️ Importante:</strong> Este exercício (<em>Abertura de Peito</em>) é <strong>apenas 1 dos 17 movimentos</strong> ilustrados e explicados no Guia.<br><br>
-                            <em>Se 30 segundos já aliviaram a tensão nos ombros, imagine seguir o protocolo completo pelos próximos 7 dias.</em>
-                        </p>
-                    </div>
-                </div>
-            </div>
+<section class="bonus-section"><div class="container">
+<h2 class="section-title" style="color:#fff">E ainda vai junto o bônus do sono</h2>
+<div class="bonus-card" style="max-width:640px;margin:0 auto"><img src="bonus-sono.png" loading="lazy" alt="Bônus Sono e Coluna Saudável" class="bonus-img"><h3>Sono e Coluna Saudável</h3><p style="opacity:.9">Dormir mal deixa o corpo mais sensível à dor. Nesse bônus eu explico o porquê e deixo um checklist da noite e um plano da semana para você acompanhar.</p></div>
+</div></section>
 
-            <div class="split-content">
-                <div class="image">
-                    <img src="print-capa.png" alt="Mockup do Guia Coluna Saudável" class="ebook-mockup">
-                    <div style="margin-top: 20px; background: white; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0;">
-                         <img src="ergonomia.png" alt="Demonstração de ajuste ergonômico com livros">
-                         <p style="font-size: 0.85rem; text-align: center; margin-top: 10px; color: var(--text-body);">Aprenda a ajustar cadeira, monitor e apoio lombar usando o que você já tem em casa.</p>
-                    </div>
-                </div>
-                <div class="text">
-                    <h3 style="margin-bottom: 20px;">O que você encontra dentro do Guia (32 páginas + Vídeos):</h3>
-                    
-                    <div class="benefit-card">
-                        <strong>1. Ergonomia Inteligente Sem Gastar Nada</strong>
-                        <p>Como regular altura da tela, ângulo dos joelhos e braços, e alternar entre trabalhar sentado e em pé usando itens da sua própria casa.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <strong>2. 6 Pausas Ativas de 1 Minuto (+ Vídeo Demonstrativo)</strong>
-                        <p>Movimentos rápidos para fazer sem sair da mesa a cada 30–60 minutos: rotação cervical, ombros, abertura de peito, flexão sentado e inclinação lateral.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <strong>3. 5 Alongamentos de Descompressão (+ Vídeo Demonstrativo)</strong>
-                        <p>Sequência para início ou fim do expediente focada em pescoço, peitoral na porta, flexor do quadril (psoas), punhos/antebraços e panturrilhas.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <strong>4. 6 Exercícios de Estabilidade e Força (+ Vídeo Demonstrativo)</strong>
-                        <p>Respiração diafragmática, ponte de glúteos, prancha no joelho, remada, gato-camelo e rotação torácica para dar suporte real à coluna.</p>
-                    </div>
-                    <div class="benefit-card">
-                        <strong>5. Hábitos Diários &amp; Sinais de Alerta</strong>
-                        <p>Como hidratação, estresse e sono regulam a dor — além de um guia objetivo de quando procurar avaliação presencial.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<section><div class="container"><div class="offer-box">
+<h2>O que você recebe</h2>
+<div class="value-stack">
+<div class="stack-item"><span><strong>O Guia completo, com 32 páginas ilustradas.</strong> Você lê no celular ou imprime e deixa do lado da mesa.</span></div>
+<div class="stack-item"><span><strong>3 vídeos demonstrativos,</strong> um para cada bloco dos 17 movimentos, para você fazer junto comigo.</span></div>
+<div class="stack-item"><span><strong>O Plano de 7 Dias “Coluna em Ação”,</strong> que já vem dentro do Guia. É só abrir o dia e seguir.</span></div>
+<div class="stack-item"><span><strong>O bônus Sono e Coluna Saudável,</strong> com checklist da noite e plano da semana.</span></div>
+<div class="stack-item"><span><strong>Seu acesso:</strong> assim que o pagamento for confirmado, o acesso chega no seu e-mail pela Hotmart. Abre no celular, no tablet ou no computador.</span></div>
+</div>
+<p style="font-weight:600">Você paga uma vez só. Não é assinatura e não renova sozinho depois.</p>
+<div class="price-tag" style="margin-top:14px">R$ 54,90</div>
+<p style="font-size:1.1rem;font-weight:600;margin-bottom:25px">à vista no Pix ou no cartão, ou 7x de R$ 8,98 no cartão (total parcelado de R$ 62,86)</p>
+<a href="https://go.hotmart.com/O101307592F?dp=1" class="btn" style="width:100%">QUERO MEU ACESSO AO GUIA</a>
+<p style="margin-top:22px;color:#64748b;font-size:1rem">Você tem <strong>7 dias de garantia</strong>. Se achar que não é para você, pede o reembolso integral pela Hotmart dentro do prazo e pronto. E reforçando: não é assinatura, ninguém vai te cobrar de novo.</p>
+</div></div></section>
 
-    <section class="authority-section" style="background: white;">
-        <div class="container">
-            <div class="author-box">
-                <img src="foto-jp.jpg.png" alt="Dr. João Paulo Cardozo" class="author-img">
-                <div>
-                    <h3>Criado por Dr. João Paulo Cardozo</h3>
-                    <p style="color: var(--primary); font-weight: 800; margin-bottom: 12px;">Fisioterapeuta (CREFITO 362213-F) • Osteopata</p>
-                    <p style="color: var(--text-body);">Com anos de experiência no atendimento clínico presencial em Rio Bonito e Icaraí (Niterói), transformei as mesmas orientações, ajustes ergonômicos e exercícios que prescrevo no consultório em um manual ilustrado, direto ao ponto e baseado em ciência — para quem quer cuidar da coluna na rotina real do home office.</p>
-                </div>
-            </div>
+<section style="background:#fff"><div class="container">
+<h2 class="section-title">Uma coisa importante sobre <span>segurança</span></h2>
+<div class="alert"><p>Guarda essa regra: movimento bom é movimento confortável. Se a dor descer para a perna, ou aparecer formigamento, dormência ou fraqueza, para na hora e recua. E procura avaliação presencial se tiver febre, perda de peso sem explicação, mudança para urinar ou evacuar, dor forte que não melhora ou aquela rigidez de manhã que dura muito, todo dia.</p></div>
+</div></section>
 
-            <div style="margin-top: 80px;">
-                <h2 class="section-title" style="font-size: 2rem;">Quem já passou pelas minhas mãos <span style="color: #4285F4;">aprova e recomenda:</span></h2>
-                <div class="reviews-grid">
-                    
-                    <div class="review-card">
-                        <div>
-                            <div class="review-header">
-                                <div class="review-avatar">P</div>
-                                <div class="review-info">
-                                    <h5>Pamela Cardinot</h5>
-                                    <div class="review-stars">★★★★★</div>
-                                </div>
-                            </div>
-                            <p class="review-text">"João é incrível! A humanidade dele no atendimento é admirável! ... Fora que em uma única sessão, <strong>tirou toda dor que eu estava na lombar.</strong> Indico de olhos fechados."</p>
-                        </div>
-                        <div class="google-brand">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width: 15px; height: 15px;">
-                            Avaliação no Google
-                        </div>
-                    </div>
+<section class="faq-section"><div class="container">
+<h2 class="section-title">Dúvidas que o pessoal <span>costuma ter</span></h2><div class="faq-list">
+<details class="faq-item" open><summary>Vale R$ 54,90?</summary><div class="faq-answer">Sai por menos que uma sessão presencial típica, com pagamento uma vez só e sem assinatura. É o que eu passo no consultório para quem chega com dor trabalhando sentado, dor ao chegar em casa e coluna travada ao acordar, tudo organizado num passo a passo. E você tem 7 dias de garantia com reembolso integral pela Hotmart.</div></details>
+<details class="faq-item"><summary>Já alongo todos os dias e não resolve. Por que seria diferente?</summary><div class="faq-answer">Porque alongar é só uma parte. No Guia tem pausa de 1 minuto durante o dia, ajuste da mesa, mobilidade, força e estabilidade. E tudo organizado no Plano de 7 Dias, para você não ficar perdido sem saber o que fazer em cada dia.</div></details>
+<details class="faq-item"><summary>Tenho hérnia de disco ou protusão. Posso fazer?</summary><div class="faq-answer">Os movimentos são suaves e sem impacto. Mas eu não vou te dizer que está liberado para o seu caso sem te avaliar, isso seria irresponsável. Faz só o que for confortável. Se a dor descer para a perna ou der formigamento, para. E se tiver algum sinal de alerta, procura avaliação. O Guia não substitui acompanhamento presencial.</div></details>
+<details class="faq-item"><summary>Tenho mais de 50 anos ou osteoporose. Serve para mim?</summary><div class="faq-answer">Eu montei o Guia com movimentos suaves, vários deles sentado, sem impacto e sem equipamento. Mesmo assim, idade e condição de saúde pedem bom senso. Respeita o seu limite e, se ficar na dúvida ou tiver sinal de alerta, procura avaliação antes de começar.</div></details>
+<details class="faq-item"><summary>Quanto tempo por dia?</summary><div class="faq-answer">Durante o expediente são pausas de 1 minuto. Fora isso, um bloco de uns 10 minutos por dia, seguindo o plano. Você não precisa montar rotina nenhuma, já está tudo organizado.</div></details>
+<details class="faq-item"><summary>Preciso de equipamento ou cadeira nova?</summary><div class="faq-answer">Não precisa. Livro, almofada e toalha já resolvem tela, apoio da lombar e altura da cadeira. E a remada tem versão sem elástico.</div></details>
+<details class="faq-item"><summary>E se piorar?</summary><div class="faq-answer">Para o movimento na hora se a dor descer para a perna, formigar ou der fraqueza. No Guia tem uma parte só de sinais de alerta, mostrando quando procurar avaliação presencial.</div></details>
+<details class="faq-item"><summary>Quem criou o Guia?</summary><div class="faq-answer">Fui eu, Dr. João Paulo Cardozo, fisioterapeuta CREFITO 362213-F, em formação em osteopatia. Juntei as orientações que passo no consultório para quem trabalha sentado e para quem sente rigidez e dor no dia a dia.</div></details>
+<details class="faq-item"><summary>Como recebo? Dá no celular? Posso imprimir?</summary><div class="faq-answer">Confirmou o pagamento, o acesso chega no seu e-mail pela Hotmart. Dá para ler no celular, no tablet ou no computador. E pode imprimir o PDF e o checklist para deixar do lado da mesa, que ajuda a lembrar das pausas.</div></details>
+<details class="faq-item"><summary>E se eu não gostar? Vão cobrar de novo?</summary><div class="faq-answer">Não vão. Você tem 7 dias de garantia para pedir o reembolso integral pela Hotmart. E é pagamento único, sem assinatura e sem renovação automática.</div></details>
+<details class="faq-item"><summary>Posso pagar no Pix?</summary><div class="faq-answer">Pode. O pagamento é feito na Hotmart, no Pix ou no cartão. Assim que o pagamento for confirmado, o acesso chega no seu e-mail.</div></details>
+<details class="faq-item"><summary>Se eu tiver dúvida depois de comprar, falo com quem?</summary><div class="faq-answer">Você pode responder ao e-mail da compra ou falar pelo canal de suporte da Hotmart, que é quem processa o pagamento e o acesso. Se a dúvida for sobre o conteúdo, manda por lá que chega até mim.</div></details>
+<details class="faq-item"><summary>Em quanto tempo sinto diferença?</summary><div class="faq-answer">Não vou prometer prazo, porque isso varia muito. Tem gente que já sente a tensão aliviar nas pausas. Para outras pessoas, é a constância de alguns dias que faz diferença. Cada corpo responde de um jeito.</div></details>
+</div>
+<div style="text-align:center;margin-top:45px"><a href="https://go.hotmart.com/O101307592F?dp=1" class="btn">QUERO O GUIA POR R$ 54,90</a><p style="color:#64748b;margin-top:14px">Você paga uma vez só e tem 7 dias de garantia. Assim que o pagamento for confirmado, o acesso chega no seu e-mail pela Hotmart.</p></div>
+</div></section>
 
-                    <div class="review-card">
-                        <div>
-                            <div class="review-header">
-                                <div class="review-avatar">G</div>
-                                <div class="review-info">
-                                    <h5>Gabriele de Castro</h5>
-                                    <div class="review-stars">★★★★★</div>
-                                </div>
-                            </div>
-                            <p class="review-text">"Profissional extremamente qualificado! Ficamos impressionado com a atenção e <strong>resultado obtido com João Paulo.</strong> Estou indicando para todos que conheço, vale muito a pena!"</p>
-                        </div>
-                        <div class="google-brand">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width: 15px; height: 15px;">
-                            Avaliação no Google
-                        </div>
-                    </div>
-
-                    <div class="review-card">
-                        <div>
-                            <div class="review-header">
-                                <div class="review-avatar">M</div>
-                                <div class="review-info">
-                                    <h5>Marcelly Oliveira</h5>
-                                    <div class="review-stars">★★★★★</div>
-                                </div>
-                            </div>
-                            <p class="review-text">"Já tive experiência com outros fisioterapeutas…mas com o zelo, profissionalismo, e atenção do João, nunca achei! Parabéns pelo ótimo trabalho!"</p>
-                        </div>
-                        <div class="google-brand">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width: 15px; height: 15px;">
-                            Avaliação no Google
-                        </div>
-                    </div>
-
-                    <div class="review-card">
-                        <div>
-                            <div class="review-header">
-                                <div class="review-avatar">N</div>
-                                <div class="review-info">
-                                    <h5>Nobre Hynaia</h5>
-                                    <div class="review-stars">★★★★★</div>
-                                </div>
-                            </div>
-                            <p class="review-text">"Excelente fisioterapeuta! Toda vez que vou sou muito bem atendida. Sempre atencioso, cuidadoso. Super recomendo! Atendimento impecável."</p>
-                        </div>
-                        <div class="google-brand">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="G" style="width: 15px; height: 15px;">
-                            Avaliação no Google
-                        </div>
-                    </div>
-
-                </div>
-                <div style="text-align: center; margin-top: 30px;">
-                    <a href="https://www.google.com/search?q=Fisioterapeuta+Jo%C3%A3o+Paulo+Cardozo" target="_blank" style="color: #64748b; font-size: 0.9rem; text-decoration: underline;">Ver todas as avaliações no Google</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="bonus-section">
-        <div class="container">
-            <h2 class="section-title" style="color: white;">Você leva o Guia completo + 2 Bônus de Apoio</h2>
-            <div class="bonus-grid">
-                <div class="bonus-card">
-                    <span class="bonus-tag">BÔNUS #1</span>
-                    <img src="print-plano7dias.png" alt="Capa Plano 7 Dias" class="bonus-img">
-                    <h3 style="margin: 10px 0;">Plano de 7 Dias: Coluna em Ação</h3>
-                    <p style="font-size: 0.95rem; opacity: 0.9;">O roteiro diário pronto combinando pausa ativa, exercício em casa e hábito saudável para você aplicar sem dúvida do que fazer a cada dia.</p>
-                    <p style="margin-top: 15px; font-weight: 800; color: #4ade80;">VALOR: R$ 29,90 → GRÁTIS</p>
-                </div>
-                <div class="bonus-card">
-                    <span class="bonus-tag">BÔNUS #2</span>
-                    <img src="bonus-sono.png" alt="Capa Guia do Sono" class="bonus-img">
-                    <h3 style="margin: 10px 0;">Guia do Sono Reparador + Planner</h3>
-                    <p style="font-size: 0.95rem; opacity: 0.9;">Descubra como sua noite de sono regula diretamente a sensibilidade do sistema nervoso à dor, com checklist prático de hábitos noturnos.</p>
-                    <p style="margin-top: 15px; font-weight: 800; color: #4ade80;">VALOR: R$ 47,90 → GRÁTIS</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="offer-section">
-        <div class="container">
-            <div class="offer-box">
-                <div style="background: #e0f2fe; color: #0369a1; padding: 10px 16px; border-radius: 8px; font-weight: 700; margin-bottom: 25px; font-size: 0.95rem;">
-                    ⚡ Acesso Imediato na Hotmart • Menos que o valor de uma caixa de analgésicos
-                </div>
-                <h2>Tudo o que você vai receber hoje:</h2>
-                <div class="value-stack">
-                    <div class="stack-item"><span>Guia Prático Coluna Saudável (32 págs + Vídeos)</span> <strong>R$ 97,00</strong></div>
-                    <div class="stack-item"><span>Bônus #1: Plano de 7 Dias — Coluna em Ação</span> <strong>R$ 29,90</strong></div>
-                    <div class="stack-item"><span>Bônus #2: Guia do Sono Reparador + Planner</span> <strong>R$ 47,90</strong></div>
-                    <div style="display:flex; justify-content:space-between; margin-top:15px; padding-top:10px; border-top:2px dashed #cbd5e1; font-weight:800; color:#64748b;">
-                        <span>VALOR TOTAL:</span> <span>R$ 174,80</span>
-                    </div>
-                </div>
-                
-                <p style="text-decoration: line-through; color: #ef4444; font-weight: 700; font-size: 1.15rem;">De R$ 174,80</p>
-                <p style="font-weight: 600; font-size: 1.1rem; margin-top: 4px;">Por apenas 7x de</p>
-                <div class="price-tag">R$ 8,98</div>
-                <p style="font-size: 1.2rem; margin-bottom: 30px; font-weight: 600;">ou R$ 54,90 à vista</p>
-
-                <a href="https://go.hotmart.com/O101307592F?dp=1" class="btn" style="width: 100%;">SIM! QUERO MINHA COLUNA SAUDÁVEL</a>
-                
-                <p style="margin-top: 25px; font-size: 0.9rem; color: #64748b;">
-                    🔒 <strong>Garantia incondicional de 7 dias:</strong> Teste os movimentos na sua rotina. Se não sentir melhora ou achar que não é para você, devolvemos 100% do valor em 1 clique.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="faq-section">
-        <div class="container">
-            <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
-            <div class="faq-list">
-                <details class="faq-item" open>
-                    <summary>Tenho hérnia de disco, protusão ou bico de papagaio. Posso fazer?</summary>
-                    <div class="faq-answer">
-                        Sim. Os 17 movimentos do Guia são exercícios suaves de mobilidade, respiração diafragmática e estabilização sem impacto, baseados na prática clínica. O próprio material também traz uma seção dedicada aos <strong>Sinais de Alerta</strong> (como formigamento, dormência ou perda de força) indicando quando associar com avaliação presencial.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Quanto tempo por dia preciso dedicar?</summary>
-                    <div class="faq-answer">
-                        As <strong>Pausas Ativas</strong> levam apenas 1 a 2 minutos ao lado da sua própria mesa durante o expediente. Já os blocos de <strong>Alongamento</strong> ou <strong>Fortalecimento</strong> levam cerca de 10 minutos para fazer antes ou depois do trabalho.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Preciso comprar cadeira ergonômica ou algum equipamento?</summary>
-                    <div class="faq-answer">
-                        Não. O método foi desenhado para usar o espaço e os itens que você já tem em casa — como livros, almofadas e toalhas — para ajustar a altura do monitor, o apoio lombar e a postura sentada.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Os exercícios têm vídeo ensinando a execução?</summary>
-                    <div class="faq-answer">
-                        Sim. Além das ilustrações passo a passo e da tabela resumo com repetições e tempo no final do Guia, cada bloco (Pausas Ativas, Alongamentos e Fortalecimento) conta com link direto para o vídeo demonstrativo.
-                    </div>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Como e quando recebo o acesso?</summary>
-                    <div class="faq-answer">
-                        Imediatamente após a confirmação do pagamento (no Pix ou cartão a liberação é na hora), você recebe por e-mail o acesso à área da Hotmart para ler no celular, tablet ou computador.
-                    </div>
-                </details>
-            </div>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <a href="https://www.instagram.com/joaopfisioterapeuta/" target="_blank" style="color: white; text-decoration: none; display: inline-block; margin-bottom: 16px; font-weight: 600;">📸 @joaopfisioterapeuta</a>
-            <p>&copy; 2026 Dr. João Paulo Cardozo • Fisioterapeuta (CREFITO 362213-F) &amp; Osteopata.</p>
-            <p style="font-size: 0.8rem; margin-top: 15px; opacity: 0.6;">Este produto não substitui o acompanhamento médico ou fisioterapêutico presencial.</p>
-        </div>
-    </footer>
-
-    <script>
-        window.addEventListener('scroll', function() {
-            const sticky = document.querySelector('.sticky-offer');
-            if (window.scrollY > 600) sticky.classList.add('show');
-            else sticky.classList.remove('show');
-        });
-    </script>
-</body>
-</html>
+<footer><div class="container"><a href="https://www.instagram.com/joaopfisioterapeuta/" target="_blank" style="color:#fff;text-decoration:none;font-weight:600">@joaopfisioterapeuta</a><p style="margin-top:14px">© 2026 Dr. João Paulo Cardozo, fisioterapeuta (CREFITO 362213-F), em formação em osteopatia.</p><p style="font-size:.82rem;margin-top:12px;opacity:.7">Produto digital. Não substitui acompanhamento médico ou de fisioterapia presencial.</p>
+<p style="font-size:1rem;margin-top:12px;opacity:.75">Dúvida sobre compra, acesso ou reembolso? Fala pelo canal de suporte da Hotmart ou responde ao e-mail da sua compra.</p>
+<p style="font-size:.82rem;margin-top:8px;opacity:.7">Esta página usa cookies e ferramentas de medição para entender como ela é usada e melhorar a divulgação.</p></div></footer>
+<script>window.addEventListener('scroll',function(){var s=document.querySelector('.sticky-offer');if(window.scrollY>500)s.classList.add('show');});</script>
+</body></html>
