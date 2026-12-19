@@ -7,6 +7,7 @@
 <title>Coluna em Ação | Dr. João Paulo Cardozo</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -30,6 +31,7 @@ h3{font-family:Raleway,sans-serif;font-size:16.5px;margin:18px 0 6px}
 .item .box{flex:0 0 26px;height:26px;border:2.5px solid #2E7D9B;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;background:#fff;margin-top:1px}
 .item.on .box{background:#2E7D9B}
 .item.on .txt{opacity:.6;text-decoration:line-through}
+.item .txt{flex:1;min-width:0}
 .item b{display:block;font-size:15.5px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #CFE0E8;display:flex;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-family:'Open Sans',sans-serif;font-size:13px;font-weight:700;color:#5B7A8D;cursor:pointer}
@@ -81,13 +83,16 @@ const DIAS=[
 {t:'Soltar, Alongar, Recarregar',pausa:['Espreguiçar lateralmente','Toque nos pés sentado'],pv:[null,{n:'Toque nos pés',id:'t1aFlFycC3E'}],ex:'Alongamento das panturrilhas, punhos e antebraços',ev:[{n:'Panturrilhas',id:'564oLNy6jKk'},{n:'Punhos e antebraços',id:'3VG5ExWK7g8'}],ajuste:'Distância de um braço da tela, de 50 a 70 cm',hab:'Tome um banho morno antes de dormir para facilitar o relaxamento',ref:'Quais partes do meu corpo mais agradeceram a pausa de hoje?',bloco:'along'},
 {t:'Integração e Autonomia',pausa:['Escolha sua pausa favorita da semana e repita 2 vezes ao longo do dia'],pv:[null],ex:'Repita 2 ou 3 dos exercícios que mais funcionaram para você',ev:[],ajuste:'Mesa na altura dos cotovelos, com ângulo de 90° ao usar teclado e mouse',hab:'Tente dormir 30 minutos mais cedo hoje',ref:'O que eu aprendi sobre meu corpo esta semana que quero levar adiante?',bloco:'pausas'}];
 const SONO=['Desliguei telas 1 hora antes','Luzes baixas, ambiente relaxante','Evitei café e álcool à noite','Fiz atividade relaxante','Quarto escuro','Temperatura agradável','Ambiente silencioso ou som suave','Cama usada só para dormir','Mantive horário regular','Luz natural de manhã','Evitei refeição pesada à noite','Se acordei, não usei telas','Fiz respiração lenta e relaxamento'];
-let S=JSON.parse(localStorage.getItem('colunaAcao')||'{}');
-S.dia=S.dia||1;S.checks=S.checks||{};S.sono=S.sono||{};
+let S={};try{S=JSON.parse(localStorage.getItem('colunaAcao')||'{}')||{}}catch(e){S={}}
+if(typeof S!=='object')S={};
+S.dia=Math.min(7,Math.max(1,parseInt(S.dia)||1));
+if(!S.checks||typeof S.checks!=='object')S.checks={};
+if(!S.sono||typeof S.sono!=='object')S.sono={};
 const save=()=>localStorage.setItem('colunaAcao',JSON.stringify(S));
-const hojeKey=()=>new Date().toISOString().slice(0,10);
+const hojeKey=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
 let view='plano',exercicioAberto=null,planoVideo=null,storeAtual=null;
 const app=document.getElementById('app');
-const diaFeito=n=>{const c=S.checks[n]||{};return ['p0','ex','ajuste','hab'].every(k=>c[k])};
+const diaFeito=n=>{const c=S.checks[n]||{};const ks=DIAS[n-1].pausa.map((_,i)=>'p'+i).concat(['ex','ajuste','hab']);return ks.every(k=>c[k])};
 function days(){return '<div class="days">'+DIAS.map((d,i)=>`<div class="day ${diaFeito(i+1)?'done':''} ${S.dia===i+1?'now':''}" onclick="S.dia=${i+1};save();go('plano')">${diaFeito(i+1)?'✓':i+1}</div>`).join('')+'</div>'}
 function item(k,titulo,sub,videos){const on=storeAtual[k];const vs=(videos||[]).filter(Boolean);
  const botoes=vs.map((v,i)=>{const uid=S.dia+'-'+k+'-'+i,aberto=planoVideo===uid;
