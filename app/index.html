@@ -53,15 +53,28 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
 <main id="app"></main>
 <nav id="nav"></nav>
 <script>
-/* Estrutura pronta para vídeo individual: basta preencher videoId de cada exercício.
-   Enquanto estiver vazio, o cartão usa o vídeo do bloco. */
+/* Vídeo individual por exercício, não listado no YouTube do João. */
 const BLOCOS={
-pausas:{t:'Pausas Ativas',videoId:'3lM88hHK73Y',d:'Para fazer na mesa, durante o trabalho.',
- ex:['Rotação suave do pescoço','Elevação e rotação dos ombros','Abertura de peito','Inclinação lateral do tronco','Toque nos pés sentado','Espreguiçar o corpo todo'].map(n=>({n,videoId:''}))},
-along:{t:'Alongamentos',videoId:'y9IrvukNU_0',d:'Para antes ou depois do expediente.',
- ex:['Alongamento do flexor do quadril','Alongamento das panturrilhas','Alongamento de punhos e antebraços','Gato e camelo','Rotação de coluna sentado'].map(n=>({n,videoId:''}))},
-fort:{t:'Fortalecimento',videoId:'Oqx4Osmjmhg',d:'Para criar estabilidade e força.',
- ex:['Respiração diafragmática','Prancha no joelho','Remada com elástico ou deslizando as mãos na mesa'].map(n=>({n,videoId:''}))}};
+pausas:{t:'Pausas Ativas',d:'Para fazer na mesa, durante o trabalho.',ex:[
+ {n:'Rotação do pescoço',videoId:'dLh_qVmBXnE'},
+ {n:'Elevação e rotação dos ombros',videoId:'lmMaOCm6Y-Y'},
+ {n:'Abertura de peito',videoId:'wPspcsbbYp0'},
+ {n:'Toque nos pés',videoId:'t1aFlFycC3E'},
+ {n:'Espreguiçar o corpo todo',videoId:'KJnOC9LfrMk'},
+ {n:'Inclinação lateral do tronco',videoId:'BoqQzKd-Zdg'}]},
+along:{t:'Alongamentos',d:'Para antes ou depois do expediente.',ex:[
+ {n:'Lateral do pescoço',videoId:'U8CIRx8YsaM'},
+ {n:'Peitoral na porta',videoId:'qO5b-pCEEgA'},
+ {n:'Flexor do quadril',videoId:'ahZxg9SXq3o'},
+ {n:'Punhos e antebraços',videoId:'3VG5ExWK7g8'},
+ {n:'Panturrilhas',videoId:'564oLNy6jKk'}]},
+fort:{t:'Fortalecimento',d:'Para criar estabilidade e força.',ex:[
+ {n:'Respiração diafragmática',videoId:'mmHq6GL9Tto'},
+ {n:'Ponte de glúteos',videoId:'H6iVXH55JWk'},
+ {n:'Prancha com joelho no chão',videoId:'xc3AfLrdzHE'},
+ {n:'Remada com elástico',videoId:'ijBw0Qzzavw'},
+ {n:'Gato e camelo',videoId:'Lrdgl76kAcw'},
+ {n:'Rotação de coluna sentado',videoId:'S6hWIQ6zvZU'}]}};
 const DIAS=[
 {t:'Consciência e Movimento Leve',pausa:['Rotação suave do pescoço','Elevação e rotação dos ombros'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Estabeleça uma meta de hidratação para hoje, por exemplo 6 a 8 copos',ref:'Como meu corpo reagiu aos primeiros minutos de movimento consciente?',bloco:'pausas'},
 {t:'Espaço que Apoia, Corpo que Responde',pausa:['Abertura de peito','Espreguiçar o corpo todo'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Revise sua estação de trabalho: altura da tela e apoio lombar',ref:'Me sinto mais estável ao sentar após esse ajuste no ambiente?',bloco:'pausas'},
@@ -76,7 +89,7 @@ let S=JSON.parse(localStorage.getItem('colunaAcao')||'{}');
 S.dia=S.dia||1;S.checks=S.checks||{};S.acordei=S.acordei||{};S.sono=S.sono||{};S.pausas=S.pausas||{};
 const save=()=>localStorage.setItem('colunaAcao',JSON.stringify(S));
 const hojeKey=()=>new Date().toISOString().slice(0,10);
-let view='hoje',blocoAberto=null,timerInt=null,storeAtual=null;
+let view='hoje',exercicioAberto=null,timerInt=null,storeAtual=null;
 const app=document.getElementById('app');
 const diaFeito=n=>{const c=S.checks[n]||{};return ['p0','ex','hab'].every(k=>c[k])};
 const semanaPct=()=>Math.round(DIAS.filter((d,i)=>diaFeito(i+1)).length/7*100);
@@ -111,7 +124,7 @@ function render(){
   app.innerHTML=`<span class="tag">Plano de 7 dias</span><h2>Dia ${S.dia}: ${d.t}</h2>${days()}
   <h3>Pausa ativa</h3>${d.pausa.map((p,i)=>item('p'+i,p)).join('')}
   <h3>Exercício</h3>${item('ex',d.ex)}
-  <button class="btn sec" onclick="blocoAberto='${d.bloco}';go('exercicios')">Ver vídeo: ${BLOCOS[d.bloco].t}</button>
+  <button class="btn sec" onclick="go('exercicios')">Ver vídeos dos exercícios</button>
   <h3>Hábito do dia</h3>${item('hab',d.hab)}
   <div class="card"><b>Para pensar</b><p class="small" style="margin:4px 0 0">${d.ref}</p></div>
   <p class="small">Dia corrido? Faça uma pausa de 1 minuto e o exercício. Já vale.</p>
@@ -119,13 +132,15 @@ function render(){
   ${diaFeito(S.dia)&&S.dia===7?`<div class="card"><b>Semana fechada. Muito bem.</b><p class="small">Você pode repetir o plano na próxima semana, no seu ritmo.</p><button class="btn sec" onclick="if(confirm('Recomeçar do Dia 1? O progresso salvo neste aparelho será apagado.')){localStorage.removeItem('colunaAcao');location.reload()}">Recomeçar a semana</button></div>`:''}`;
  }
  if(view==='exercicios'){
-  app.innerHTML=`<h2>Exercícios</h2><p class="small">Três blocos, um vídeo para cada um. Toque para assistir.</p>
-  ${Object.keys(BLOCOS).map(k=>{const b=BLOCOS[k],aberto=blocoAberto===k;return `<div class="card">
+  app.innerHTML=`<h2>Exercícios</h2><p class="small">Um vídeo para cada exercício. Toque no exercício para assistir.</p>
+  ${Object.keys(BLOCOS).map(k=>{const b=BLOCOS[k];return `<div class="card">
   <b style="font-family:Raleway,sans-serif;font-size:17px">${b.t}</b>
   <p class="small" style="margin:2px 0 0">${b.d}</p>
-  <ul class="exlist">${b.ex.map(e=>`<li>${e.n}</li>`).join('')}</ul>
-  ${aberto?`<iframe src="https://www.youtube.com/embed/${b.videoId}" allowfullscreen title="${b.t}"></iframe>`:''}
-  <button class="btn ${aberto?'sec':''}" onclick="blocoAberto=${aberto?'null':`'${k}'`};render()">${aberto?'Fechar vídeo':'▶ Ver vídeo do bloco'}</button>
+  ${b.ex.map((e,i)=>{const id=k+'-'+i,aberto=exercicioAberto===id;return `<div style="border-top:1px solid #d7e5ea;padding:10px 0">
+  <b>${e.n}</b>
+  ${aberto?`<iframe src="https://www.youtube.com/embed/${e.videoId}" allowfullscreen title="${e.n}"></iframe>`:''}
+  <button class="btn ${aberto?'sec':''}" onclick="exercicioAberto=${aberto?'null':`'${id}'`};render()">${aberto?'Fechar vídeo':'▶ Ver vídeo'}</button>
+  </div>`}).join('')}
   </div>`}).join('')}
   <p class="small">Se doer ou irradiar para a perna, pare e recue.</p>
   <span class="link" onclick="go('seguranca')">Sinais de alerta</span>`;
