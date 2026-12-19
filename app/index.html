@@ -22,11 +22,6 @@ h3{font-family:Raleway,sans-serif;font-size:16.5px;margin:18px 0 6px}
 .btn.sec{background:#fff;color:#2B455D;border:1.5px solid #2E7D9B}
 .small{font-size:14px;opacity:.85}
 .tag{display:inline-block;background:#DCEBF1;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;margin-bottom:6px}
-.bar{height:8px;background:#DCEBF1;border-radius:99px;overflow:hidden;margin:10px 0 4px}
-.bar i{display:block;height:100%;background:#2E7D9B;border-radius:99px;transition:width .3s}
-.chips{display:flex;gap:8px;margin:10px 0 2px}
-.chip{flex:1;background:#fff;border:1.5px solid #B9D2DC;border-radius:12px;padding:10px 4px;font:inherit;font-size:14.5px;font-weight:600;color:#2B455D;cursor:pointer}
-.chip.on{border-color:#2E7D9B;background:#EAF4F8}
 .days{display:flex;gap:6px;margin:12px 0}
 .day{flex:1;aspect-ratio:1;max-height:46px;border-radius:50%;background:#fff;border:1.5px solid #B9D2DC;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer}
 .day.done{background:#2E7D9B;color:#fff;border-color:#2E7D9B}
@@ -41,7 +36,6 @@ nav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-family:'Ope
 nav button span{display:block;font-size:20px;line-height:1.15}
 nav button.on{color:#2B455D}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;margin-top:10px}
-.timer{font-family:Raleway,sans-serif;font-size:44px;font-weight:700;text-align:center;margin:4px 0}
 .link{display:block;text-align:center;margin:18px 0 4px;font-size:14px;color:#5B7A8D;cursor:pointer;text-decoration:underline}
 .alert{background:#FFF3E0;border:1.5px solid #E8A33D;border-radius:12px;padding:14px;margin:12px 0}
 .exlist{margin:8px 0 0;padding-left:20px}
@@ -86,16 +80,14 @@ const DIAS=[
 {t:'Postura com Força',pausa:['Elevação e rotação dos ombros','Abertura de peito'],pv:[{n:'Elevação e rotação dos ombros',id:'lmMaOCm6Y-Y'},{n:'Abertura de peito',id:'wPspcsbbYp0'}],ex:'Remada com elástico ou peso leve, 2 a 3 séries. Sem elástico, deslize as mãos na mesa',ev:[{n:'Remada com elástico',id:'ijBw0Qzzavw'}],hab:'Faça uma refeição sem distrações, em ritmo tranquilo',ref:'Percebo mais firmeza ou leveza no tronco após esses movimentos?',bloco:'fort'},
 {t:'Soltar, Alongar, Recarregar',pausa:['Espreguiçar lateralmente','Toque nos pés sentado'],pv:[null,{n:'Toque nos pés',id:'t1aFlFycC3E'}],ex:'Alongamento das panturrilhas, punhos e antebraços',ev:[{n:'Panturrilhas',id:'564oLNy6jKk'},{n:'Punhos e antebraços',id:'3VG5ExWK7g8'}],hab:'Tome um banho morno antes de dormir para facilitar o relaxamento',ref:'Quais partes do meu corpo mais agradeceram a pausa de hoje?',bloco:'along'},
 {t:'Integração e Autonomia',pausa:['Escolha sua pausa favorita da semana e repita 2 vezes ao longo do dia'],pv:[null],ex:'Repita 2 ou 3 dos exercícios que mais funcionaram para você',ev:[],hab:'Tente dormir 30 minutos mais cedo hoje',ref:'O que eu aprendi sobre meu corpo esta semana que quero levar adiante?',bloco:'pausas'}];
-const PAUSAS=['Rotação suave do pescoço, 20 vezes para cada lado','Elevação e rotação dos ombros, 10 vezes para trás e 10 para frente','Abertura de peito na ponta da cadeira, 5 a 8 repetições','Toque nos pés sentado, 3 vezes de 15 a 20 segundos','Espreguiçar o corpo todo em pé, 2 a 3 vezes','Inclinação lateral do tronco, 2 a 3 vezes para cada lado'];
 const SONO=['Desliguei telas 1 hora antes','Luzes baixas, ambiente relaxante','Evitei café e álcool à noite','Fiz atividade relaxante','Quarto escuro','Temperatura agradável','Ambiente silencioso ou som suave','Cama usada só para dormir','Mantive horário regular','Luz natural de manhã','Evitei refeição pesada à noite','Se acordei, não usei telas','Fiz respiração lenta e relaxamento'];
 let S=JSON.parse(localStorage.getItem('colunaAcao')||'{}');
-S.dia=S.dia||1;S.checks=S.checks||{};S.acordei=S.acordei||{};S.sono=S.sono||{};S.pausas=S.pausas||{};
+S.dia=S.dia||1;S.checks=S.checks||{};S.sono=S.sono||{};
 const save=()=>localStorage.setItem('colunaAcao',JSON.stringify(S));
 const hojeKey=()=>new Date().toISOString().slice(0,10);
-let view='plano',exercicioAberto=null,planoVideo=null,timerInt=null,storeAtual=null;
+let view='plano',exercicioAberto=null,planoVideo=null,storeAtual=null;
 const app=document.getElementById('app');
 const diaFeito=n=>{const c=S.checks[n]||{};return ['p0','ex','hab'].every(k=>c[k])};
-const semanaPct=()=>Math.round(DIAS.filter((d,i)=>diaFeito(i+1)).length/7*100);
 function days(){return '<div class="days">'+DIAS.map((d,i)=>`<div class="day ${diaFeito(i+1)?'done':''} ${S.dia===i+1?'now':''}" onclick="S.dia=${i+1};save();go('plano')">${diaFeito(i+1)?'✓':i+1}</div>`).join('')+'</div>'}
 function item(k,titulo,sub,videos){const on=storeAtual[k];const vs=(videos||[]).filter(Boolean);
  const botoes=vs.map((v,i)=>{const uid=S.dia+'-'+k+'-'+i,aberto=planoVideo===uid;
@@ -104,29 +96,11 @@ function item(k,titulo,sub,videos){const on=storeAtual[k];const vs=(videos||[]).
  return `<div class="item ${on?'on':''}" onclick="toggle('${k}')"><div class="box">${on?'✓':''}</div><div class="txt"><b>${titulo}</b>${sub?`<span class="small">${sub}</span>`:''}${botoes?`<div>${botoes}</div>`:''}</div>${abertoVideo?`<div class="vwrap" onclick="event.stopPropagation()"><iframe src="https://www.youtube.com/embed/${abertoVideo.v.id}" allowfullscreen title="${abertoVideo.v.n}"></iframe></div>`:''}</div>`}
 function togglePlanoVideo(ev,uid){ev.stopPropagation();planoVideo=planoVideo===uid?null:uid;render()}
 function toggle(k){storeAtual[k]=!storeAtual[k];save();render()}
-function go(v){view=v;planoVideo=null;clearInterval(timerInt);render();window.scrollTo(0,0)}
+function go(v){view=v;planoVideo=null;render();window.scrollTo(0,0)}
 function render(){
- const nav=[['hoje','🏠','Hoje'],['plano','📅','Plano'],['exercicios','▶️','Exercícios'],['sono','🌙','Sono']];
+ const nav=[['plano','📅','Plano'],['exercicios','▶️','Exercícios'],['sono','🌙','Sono']];
  document.getElementById('nav').innerHTML=nav.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
  const d=DIAS[S.dia-1];
- if(view==='hoje'){
-  const h=new Date().getHours(),saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
-  const k=hojeKey();S.pausas[k]=S.pausas[k]||0;
-  const p=PAUSAS[S.pausas[k]%PAUSAS.length];
-  app.innerHTML=`<h2>${saud}. Dia ${S.dia} de 7</h2>
-  <p class="small" style="margin:0">${d.t}</p>
-  <div class="bar"><i style="width:${semanaPct()}%"></i></div>
-  <p class="small" style="margin:0">Semana: ${semanaPct()}% feita</p>
-  <div class="card"><b>Como você acordou?</b>
-  <div class="chips">${['Travada','Mais ou menos','Solta'].map(o=>`<button class="chip ${S.acordei[S.dia]===o?'on':''}" onclick="S.acordei[${S.dia}]='${o}';save();render()">${o}</button>`).join('')}</div></div>
-  <div class="card"><span class="tag">Pausa de 1 minuto</span>
-  <p style="margin:4px 0">${p}</p>
-  <div class="timer" id="timer">1:00</div>
-  <button class="btn" id="tbtn" onclick="startTimer()">Começar a pausa</button>
-  <p class="small" style="text-align:center;margin:8px 0 0">Pausas hoje: ${S.pausas[k]} · <a href="#" onclick="S.pausas['${k}']++;save();render();return false">marcar feita</a></p></div>
-  <button class="btn" onclick="go('plano')">Ver o plano de hoje</button>
-  <span class="link" onclick="go('seguranca')">Sinais de alerta e suporte</span>`;
- }
  if(view==='plano'){
   storeAtual=S.checks[S.dia]=S.checks[S.dia]||{};
   app.innerHTML=`<span class="tag">Plano de 7 dias</span><h2>Dia ${S.dia}: ${d.t}</h2>${days()}
@@ -135,7 +109,7 @@ function render(){
   <h3>Hábito do dia</h3>${item('hab',d.hab)}
   <div class="card"><b>Para pensar</b><p class="small" style="margin:4px 0 0">${d.ref}</p></div>
   <p class="small">Dia corrido? Faça uma pausa de 1 minuto e o exercício. Já vale.</p>
-  ${diaFeito(S.dia)&&S.dia<7?`<button class="btn" onclick="S.dia++;save();go('hoje')">Dia feito. Ir para o Dia ${S.dia+1}</button>`:''}
+  ${diaFeito(S.dia)&&S.dia<7?`<button class="btn" onclick="S.dia++;save();go('plano')">Dia feito. Ir para o Dia ${S.dia+1}</button>`:''}
   ${diaFeito(S.dia)&&S.dia===7?`<div class="card"><b>Semana fechada. Muito bem.</b><p class="small">Você pode repetir o plano na próxima semana, no seu ritmo.</p><button class="btn sec" onclick="if(confirm('Recomeçar do Dia 1? O progresso salvo neste aparelho será apagado.')){localStorage.removeItem('colunaAcao');location.reload()}">Recomeçar a semana</button></div>`:''}`;
  }
  if(view==='exercicios'){
@@ -165,12 +139,9 @@ function render(){
   <div class="card"><p style="margin-top:0">Este aplicativo organiza sua rotina e não substitui uma avaliação profissional. Resultado nenhum é garantido aqui. O que a gente busca é constância e movimento.</p>
   <p><b>Dr. João Paulo Cardozo</b><br>Fisioterapeuta, CREFITO 362213-F<br>Em formação em osteopatia</p>
   <a class="btn" href="https://www.instagram.com/joaopfisioterapeuta" target="_blank" rel="noopener">Falar com o João no Instagram</a>
-  <button class="btn sec" onclick="go('hoje')">Voltar</button></div>`;
+  <button class="btn sec" onclick="go('plano')">Voltar</button></div>`;
  }
 }
-function startTimer(){let s=60;const el=document.getElementById('timer'),b=document.getElementById('tbtn');b.disabled=true;b.textContent='Respira e se move...';
- clearInterval(timerInt);timerInt=setInterval(()=>{s--;el.textContent='0:'+String(s).padStart(2,'0');
- if(s<=0){clearInterval(timerInt);el.textContent='Feito';b.disabled=false;b.textContent='Começar de novo';const k=hojeKey();S.pausas[k]=(S.pausas[k]||0)+1;save();if(navigator.vibrate)navigator.vibrate(200)}},1000)}
 render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
