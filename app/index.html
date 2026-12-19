@@ -31,7 +31,7 @@ h3{font-family:Raleway,sans-serif;font-size:16.5px;margin:18px 0 6px}
 .day{flex:1;aspect-ratio:1;max-height:46px;border-radius:50%;background:#fff;border:1.5px solid #B9D2DC;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:pointer}
 .day.done{background:#2E7D9B;color:#fff;border-color:#2E7D9B}
 .day.now{border-color:#2B455D;border-width:2.5px}
-.item{display:flex;gap:11px;align-items:flex-start;background:#fff;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;box-shadow:0 2px 6px rgba(43,69,93,.07)}
+.item{display:flex;flex-wrap:wrap;gap:11px;align-items:flex-start;background:#fff;border-radius:12px;padding:13px;margin:8px 0;cursor:pointer;box-shadow:0 2px 6px rgba(43,69,93,.07)}
 .item .box{flex:0 0 26px;height:26px;border:2.5px solid #2E7D9B;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;background:#fff;margin-top:1px}
 .item.on .box{background:#2E7D9B}
 .item.on .txt{opacity:.6;text-decoration:line-through}
@@ -46,6 +46,9 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;
 .alert{background:#FFF3E0;border:1.5px solid #E8A33D;border-radius:12px;padding:14px;margin:12px 0}
 .exlist{margin:8px 0 0;padding-left:20px}
 .exlist li{margin:4px 0}
+.vbtn{display:inline-block;margin-top:7px;background:#fff;color:#2E7D9B;border:1.5px solid #2E7D9B;border-radius:999px;padding:5px 12px;font-family:Raleway,sans-serif;font-weight:700;font-size:12.5px;cursor:pointer}
+.vbtn.on{background:#2E7D9B;color:#fff}
+.item .vwrap{flex-basis:100%}
 </style>
 </head>
 <body>
@@ -76,27 +79,32 @@ fort:{t:'Fortalecimento',d:'Para criar estabilidade e força.',ex:[
  {n:'Gato e camelo',videoId:'Lrdgl76kAcw'},
  {n:'Rotação de coluna sentado',videoId:'S6hWIQ6zvZU'}]}};
 const DIAS=[
-{t:'Consciência e Movimento Leve',pausa:['Rotação suave do pescoço','Elevação e rotação dos ombros'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Estabeleça uma meta de hidratação para hoje, por exemplo 6 a 8 copos',ref:'Como meu corpo reagiu aos primeiros minutos de movimento consciente?',bloco:'pausas'},
-{t:'Espaço que Apoia, Corpo que Responde',pausa:['Abertura de peito','Espreguiçar o corpo todo'],ex:'Respiração diafragmática, 10 a 15 ciclos',hab:'Revise sua estação de trabalho: altura da tela e apoio lombar',ref:'Me sinto mais estável ao sentar após esse ajuste no ambiente?',bloco:'pausas'},
-{t:'Respiração e Estabilidade',pausa:['Inclinação lateral do tronco','Toque nos pés, flexão sentado'],ex:'Prancha no joelho, 2 a 3 vezes de 20 a 30 segundos',hab:'Evite telas 1 hora antes de dormir e priorize um descanso de qualidade',ref:'Sinto diferença na minha energia ao respirar mais profundamente?',bloco:'fort'},
-{t:'Mobilidade e Alívio',pausa:['Rotação de coluna sentado','Gato e camelo'],ex:'Alongamento do flexor do quadril, 2 a 3 vezes por lado',hab:'Faça uma caminhada leve de 15 a 20 minutos',ref:'Como meus quadris e costas responderam à movimentação?',bloco:'along'},
-{t:'Postura com Força',pausa:['Elevação e rotação dos ombros','Abertura de peito'],ex:'Remada com elástico ou peso leve, 2 a 3 séries. Sem elástico, deslize as mãos na mesa',hab:'Faça uma refeição sem distrações, em ritmo tranquilo',ref:'Percebo mais firmeza ou leveza no tronco após esses movimentos?',bloco:'fort'},
-{t:'Soltar, Alongar, Recarregar',pausa:['Espreguiçar lateralmente','Toque nos pés sentado'],ex:'Alongamento das panturrilhas, punhos e antebraços',hab:'Tome um banho morno antes de dormir para facilitar o relaxamento',ref:'Quais partes do meu corpo mais agradeceram a pausa de hoje?',bloco:'along'},
-{t:'Integração e Autonomia',pausa:['Escolha sua pausa favorita da semana e repita 2 vezes ao longo do dia'],ex:'Repita 2 ou 3 dos exercícios que mais funcionaram para você',hab:'Tente dormir 30 minutos mais cedo hoje',ref:'O que eu aprendi sobre meu corpo esta semana que quero levar adiante?',bloco:'pausas'}];
+{t:'Consciência e Movimento Leve',pausa:['Rotação suave do pescoço','Elevação e rotação dos ombros'],pv:[{n:'Rotação do pescoço',id:'dLh_qVmBXnE'},{n:'Elevação e rotação dos ombros',id:'lmMaOCm6Y-Y'}],ex:'Respiração diafragmática, 10 a 15 ciclos',ev:[{n:'Respiração diafragmática',id:'mmHq6GL9Tto'}],hab:'Estabeleça uma meta de hidratação para hoje, por exemplo 6 a 8 copos',ref:'Como meu corpo reagiu aos primeiros minutos de movimento consciente?',bloco:'pausas'},
+{t:'Espaço que Apoia, Corpo que Responde',pausa:['Abertura de peito','Espreguiçar o corpo todo'],pv:[{n:'Abertura de peito',id:'wPspcsbbYp0'},{n:'Espreguiçar o corpo todo',id:'KJnOC9LfrMk'}],ex:'Respiração diafragmática, 10 a 15 ciclos',ev:[{n:'Respiração diafragmática',id:'mmHq6GL9Tto'}],hab:'Revise sua estação de trabalho: altura da tela e apoio lombar',ref:'Me sinto mais estável ao sentar após esse ajuste no ambiente?',bloco:'pausas'},
+{t:'Respiração e Estabilidade',pausa:['Inclinação lateral do tronco','Toque nos pés, flexão sentado'],pv:[{n:'Inclinação lateral do tronco',id:'BoqQzKd-Zdg'},{n:'Toque nos pés',id:'t1aFlFycC3E'}],ex:'Prancha no joelho, 2 a 3 vezes de 20 a 30 segundos',ev:[{n:'Prancha com joelho no chão',id:'xc3AfLrdzHE'}],hab:'Evite telas 1 hora antes de dormir e priorize um descanso de qualidade',ref:'Sinto diferença na minha energia ao respirar mais profundamente?',bloco:'fort'},
+{t:'Mobilidade e Alívio',pausa:['Rotação de coluna sentado','Gato e camelo'],pv:[{n:'Rotação de coluna sentado',id:'S6hWIQ6zvZU'},{n:'Gato e camelo',id:'Lrdgl76kAcw'}],ex:'Alongamento do flexor do quadril, 2 a 3 vezes por lado',ev:[{n:'Flexor do quadril',id:'ahZxg9SXq3o'}],hab:'Faça uma caminhada leve de 15 a 20 minutos',ref:'Como meus quadris e costas responderam à movimentação?',bloco:'along'},
+{t:'Postura com Força',pausa:['Elevação e rotação dos ombros','Abertura de peito'],pv:[{n:'Elevação e rotação dos ombros',id:'lmMaOCm6Y-Y'},{n:'Abertura de peito',id:'wPspcsbbYp0'}],ex:'Remada com elástico ou peso leve, 2 a 3 séries. Sem elástico, deslize as mãos na mesa',ev:[{n:'Remada com elástico',id:'ijBw0Qzzavw'}],hab:'Faça uma refeição sem distrações, em ritmo tranquilo',ref:'Percebo mais firmeza ou leveza no tronco após esses movimentos?',bloco:'fort'},
+{t:'Soltar, Alongar, Recarregar',pausa:['Espreguiçar lateralmente','Toque nos pés sentado'],pv:[null,{n:'Toque nos pés',id:'t1aFlFycC3E'}],ex:'Alongamento das panturrilhas, punhos e antebraços',ev:[{n:'Panturrilhas',id:'564oLNy6jKk'},{n:'Punhos e antebraços',id:'3VG5ExWK7g8'}],hab:'Tome um banho morno antes de dormir para facilitar o relaxamento',ref:'Quais partes do meu corpo mais agradeceram a pausa de hoje?',bloco:'along'},
+{t:'Integração e Autonomia',pausa:['Escolha sua pausa favorita da semana e repita 2 vezes ao longo do dia'],pv:[null],ex:'Repita 2 ou 3 dos exercícios que mais funcionaram para você',ev:[],hab:'Tente dormir 30 minutos mais cedo hoje',ref:'O que eu aprendi sobre meu corpo esta semana que quero levar adiante?',bloco:'pausas'}];
 const PAUSAS=['Rotação suave do pescoço, 20 vezes para cada lado','Elevação e rotação dos ombros, 10 vezes para trás e 10 para frente','Abertura de peito na ponta da cadeira, 5 a 8 repetições','Toque nos pés sentado, 3 vezes de 15 a 20 segundos','Espreguiçar o corpo todo em pé, 2 a 3 vezes','Inclinação lateral do tronco, 2 a 3 vezes para cada lado'];
 const SONO=['Desliguei telas 1 hora antes','Luzes baixas, ambiente relaxante','Evitei café e álcool à noite','Fiz atividade relaxante','Quarto escuro','Temperatura agradável','Ambiente silencioso ou som suave','Cama usada só para dormir','Mantive horário regular','Luz natural de manhã','Evitei refeição pesada à noite','Se acordei, não usei telas','Fiz respiração lenta e relaxamento'];
 let S=JSON.parse(localStorage.getItem('colunaAcao')||'{}');
 S.dia=S.dia||1;S.checks=S.checks||{};S.acordei=S.acordei||{};S.sono=S.sono||{};S.pausas=S.pausas||{};
 const save=()=>localStorage.setItem('colunaAcao',JSON.stringify(S));
 const hojeKey=()=>new Date().toISOString().slice(0,10);
-let view='hoje',exercicioAberto=null,timerInt=null,storeAtual=null;
+let view='plano',exercicioAberto=null,planoVideo=null,timerInt=null,storeAtual=null;
 const app=document.getElementById('app');
 const diaFeito=n=>{const c=S.checks[n]||{};return ['p0','ex','hab'].every(k=>c[k])};
 const semanaPct=()=>Math.round(DIAS.filter((d,i)=>diaFeito(i+1)).length/7*100);
 function days(){return '<div class="days">'+DIAS.map((d,i)=>`<div class="day ${diaFeito(i+1)?'done':''} ${S.dia===i+1?'now':''}" onclick="S.dia=${i+1};save();go('plano')">${diaFeito(i+1)?'✓':i+1}</div>`).join('')+'</div>'}
-function item(k,titulo,sub){const on=storeAtual[k];return `<div class="item ${on?'on':''}" onclick="toggle('${k}')"><div class="box">${on?'✓':''}</div><div class="txt"><b>${titulo}</b>${sub?`<span class="small">${sub}</span>`:''}</div></div>`}
+function item(k,titulo,sub,videos){const on=storeAtual[k];const vs=(videos||[]).filter(Boolean);
+ const botoes=vs.map((v,i)=>{const uid=S.dia+'-'+k+'-'+i,aberto=planoVideo===uid;
+  return `<button class="vbtn ${aberto?'on':''}" onclick="togglePlanoVideo(event,'${uid}')">${aberto?'Fechar':'▶ Ver'}${vs.length>1?' · '+v.n:' vídeo'}</button>`}).join(' ');
+ const abertoVideo=vs.map((v,i)=>({v,uid:S.dia+'-'+k+'-'+i})).find(x=>planoVideo===x.uid);
+ return `<div class="item ${on?'on':''}" onclick="toggle('${k}')"><div class="box">${on?'✓':''}</div><div class="txt"><b>${titulo}</b>${sub?`<span class="small">${sub}</span>`:''}${botoes?`<div>${botoes}</div>`:''}</div>${abertoVideo?`<div class="vwrap" onclick="event.stopPropagation()"><iframe src="https://www.youtube.com/embed/${abertoVideo.v.id}" allowfullscreen title="${abertoVideo.v.n}"></iframe></div>`:''}</div>`}
+function togglePlanoVideo(ev,uid){ev.stopPropagation();planoVideo=planoVideo===uid?null:uid;render()}
 function toggle(k){storeAtual[k]=!storeAtual[k];save();render()}
-function go(v){view=v;clearInterval(timerInt);render();window.scrollTo(0,0)}
+function go(v){view=v;planoVideo=null;clearInterval(timerInt);render();window.scrollTo(0,0)}
 function render(){
  const nav=[['hoje','🏠','Hoje'],['plano','📅','Plano'],['exercicios','▶️','Exercícios'],['sono','🌙','Sono']];
  document.getElementById('nav').innerHTML=nav.map(n=>`<button class="${view===n[0]?'on':''}" onclick="go('${n[0]}')"><span>${n[1]}</span>${n[2]}</button>`).join('');
@@ -122,9 +130,8 @@ function render(){
  if(view==='plano'){
   storeAtual=S.checks[S.dia]=S.checks[S.dia]||{};
   app.innerHTML=`<span class="tag">Plano de 7 dias</span><h2>Dia ${S.dia}: ${d.t}</h2>${days()}
-  <h3>Pausa ativa</h3>${d.pausa.map((p,i)=>item('p'+i,p)).join('')}
-  <h3>Exercício</h3>${item('ex',d.ex)}
-  <button class="btn sec" onclick="go('exercicios')">Ver vídeos dos exercícios</button>
+  <h3>Pausa ativa</h3>${d.pausa.map((p,i)=>item('p'+i,p,null,d.pv&&d.pv[i]?[d.pv[i]]:[])).join('')}
+  <h3>Exercício</h3>${item('ex',d.ex,null,d.ev||[])}
   <h3>Hábito do dia</h3>${item('hab',d.hab)}
   <div class="card"><b>Para pensar</b><p class="small" style="margin:4px 0 0">${d.ref}</p></div>
   <p class="small">Dia corrido? Faça uma pausa de 1 minuto e o exercício. Já vale.</p>
